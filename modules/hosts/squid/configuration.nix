@@ -75,6 +75,8 @@
 
         preferences.user = {
           name = userName;
+          # Kagu binds and cheatsheet; colemak_dh stays the default layout.
+          keyboard.kagu.enable = true;
         };
       };
     };

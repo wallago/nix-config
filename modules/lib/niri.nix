@@ -9,9 +9,10 @@
       window-left = "N";
       window-right = "O";
 
-      # Kagu keys (preferences.user.keyboard.kagu.enable): its Os layer sends
-      # Super with arrows, its Hyp layer Ctrl+Alt+Shift+Super. `action`
-      # overrides the bind's own one.
+      # Kagu keys (preferences.user.keyboard.kagu.enable): `os` is Super with
+      # the Rse arrows (home row Super), `hyp` the Hyp layer's
+      # Ctrl+Alt+Shift+Super. `kagu` is one bind or a list; `action` overrides
+      # the bind's own one. Hyp-only binds live in niri/binds.nix.
       os = [ "Mod" ];
       hyp = [
         "Mod"
@@ -29,7 +30,7 @@
         category = "navigation";
         kagu = {
           mods = hyp;
-          key = "Tab";
+          key = "O";
         };
         action.toggle-overview = [ ];
       }
@@ -38,10 +39,16 @@
         key = window-left;
         title = "Focus Left";
         category = "navigation";
-        kagu = {
-          mods = os;
-          key = "Left";
-        };
+        kagu = [
+          {
+            mods = os;
+            key = "Left";
+          }
+          {
+            mods = hyp;
+            key = "H";
+          }
+        ];
         action.focus-column-left = [ ];
       }
       {
@@ -49,10 +56,16 @@
         key = window-right;
         title = "Focus Right";
         category = "navigation";
-        kagu = {
-          mods = os;
-          key = "Right";
-        };
+        kagu = [
+          {
+            mods = os;
+            key = "Right";
+          }
+          {
+            mods = hyp;
+            key = "L";
+          }
+        ];
         action.focus-column-right = [ ];
       }
       {
@@ -145,10 +158,6 @@
         key = "V";
         title = "Toggle Focus Floating";
         category = "navigation";
-        kagu = {
-          mods = hyp;
-          key = "V";
-        };
         action.switch-focus-between-floating-and-tiling = [ ];
       }
 
@@ -161,10 +170,6 @@
         key = window-left;
         title = "Focus Monitor Left";
         category = "monitors";
-        kagu = {
-          mods = hyp;
-          key = "Semicolon";
-        };
         action.focus-monitor-left = [ ];
       }
       {
@@ -175,10 +180,6 @@
         key = window-right;
         title = "Focus Monitor Right";
         category = "monitors";
-        kagu = {
-          mods = hyp;
-          key = "Apostrophe";
-        };
         action.focus-monitor-right = [ ];
       }
       {
@@ -210,10 +211,6 @@
         key = window-left;
         title = "Move To Monitor Left";
         category = "monitors";
-        kagu = {
-          mods = hyp;
-          key = "Z";
-        };
         action.move-column-to-monitor-left = [ ];
       }
       {
@@ -225,10 +222,6 @@
         key = window-right;
         title = "Move To Monitor Right";
         category = "monitors";
-        kagu = {
-          mods = hyp;
-          key = "X";
-        };
         action.move-column-to-monitor-right = [ ];
       }
       {
@@ -260,6 +253,10 @@
         key = "Q";
         title = "Quit";
         category = "windows";
+        kagu = {
+          mods = hyp;
+          key = "Q";
+        };
         action.close-window = [ ];
       }
       {
@@ -267,6 +264,10 @@
         key = "F";
         title = "Expand";
         category = "windows";
+        kagu = {
+          mods = hyp;
+          key = "F";
+        };
         action.maximize-column = [ ];
       }
       {
@@ -279,7 +280,7 @@
         category = "windows";
         kagu = {
           mods = hyp;
-          key = "F";
+          key = "M";
         };
         action.fullscreen-window = [ ];
       }
@@ -288,6 +289,10 @@
         key = "R";
         title = "Rotate Width";
         category = "windows";
+        kagu = {
+          mods = hyp;
+          key = "R";
+        };
         action.switch-preset-column-width = [ ];
       }
       {
@@ -295,6 +300,10 @@
         key = "V";
         title = "Toggle Floating";
         category = "windows";
+        kagu = {
+          mods = hyp;
+          key = "V";
+        };
         action.toggle-window-floating = [ ];
       }
       {
@@ -302,6 +311,10 @@
         key = "C";
         title = "Center Column";
         category = "windows";
+        kagu = {
+          mods = hyp;
+          key = "C";
+        };
         action.center-column = [ ];
       }
       {
@@ -309,6 +322,10 @@
         key = "BracketLeft";
         title = "Move Left";
         category = "windows";
+        kagu = {
+          mods = hyp;
+          key = "BracketLeft";
+        };
         action.consume-or-expel-window-left = [ ];
       }
       {
@@ -316,6 +333,10 @@
         key = "BracketRight";
         title = "Move Right";
         category = "windows";
+        kagu = {
+          mods = hyp;
+          key = "BracketRight";
+        };
         action.consume-or-expel-window-right = [ ];
       }
 
@@ -361,6 +382,10 @@
         key = "Return";
         title = "Terminal";
         category = "apps";
+        kagu = {
+          mods = hyp;
+          key = "T";
+        };
         action.spawn = "ghostty";
       }
       {
@@ -371,10 +396,6 @@
         key = "P";
         title = "Power Menu";
         category = "apps";
-        kagu = {
-          mods = hyp;
-          key = "P";
-        };
         action.spawn = [
           "dms"
           "ipc"
@@ -388,6 +409,10 @@
         key = "D";
         title = "Menu";
         category = "apps";
+        kagu = {
+          mods = hyp;
+          key = "D";
+        };
         action.spawn = [
           "dms"
           "ipc"
@@ -421,6 +446,10 @@
         key = "P";
         title = "Screenshot";
         category = "apps";
+        kagu = {
+          mods = hyp;
+          key = "P";
+        };
         action.spawn = [
           "sh"
           "-c"
@@ -463,10 +492,6 @@
         key = "Q";
         title = "Exit";
         category = "system";
-        kagu = {
-          mods = hyp;
-          key = "Q";
-        };
         action.quit = [ ];
       }
     ];
