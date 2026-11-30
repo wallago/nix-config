@@ -33,6 +33,7 @@
         self.nixosModules.developer
         self.nixosModules.productivity
         self.nixosModules.wireguardClient
+        self.nixosModules.headscaleClient
         self.nixosModules.battery
         self.nixosModules.syncthing
         self.nixosModules.lanzaboote
