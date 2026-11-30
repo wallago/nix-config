@@ -102,6 +102,13 @@
       };
     in
     {
-      programs.niri.settings.binds = lib.listToAttrs (map (e: bind "Mod" e.key e) slots);
+      # Kagu's Hyp layer sends its digits with Ctrl+Alt+Shift+Super: the
+      # same slots as Super+digit.
+      programs.niri.settings.binds = lib.listToAttrs (
+        map (e: bind "Mod" e.key e) slots
+        ++ lib.optionals config.preferences.user.keyboard.kagu.enable (
+          map (e: bind "Mod+Ctrl+Alt+Shift" e.key e) slots
+        )
+      );
     };
 }

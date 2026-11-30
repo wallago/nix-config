@@ -47,6 +47,7 @@
           {
             mods = hyp;
             key = "H";
+            action.focus-column-or-monitor-left = [ ];
           }
         ];
         action.focus-column-left = [ ];
@@ -64,6 +65,7 @@
           {
             mods = hyp;
             key = "L";
+            action.focus-column-or-monitor-right = [ ];
           }
         ];
         action.focus-column-right = [ ];

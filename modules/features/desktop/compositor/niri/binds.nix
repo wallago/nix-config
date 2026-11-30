@@ -23,21 +23,15 @@
         b: map (k: bind k.mods k.key (k.action or b.action) b.title) (lib.toList b.kagu)
       ) (lib.filter (b: b ? kagu) binds);
 
-      # Kagu Hyp keys with no plain Mod bind, since Mod+digits are the slots:
-      # workspaces 1-9 and 0 (= 10), column width - and =, tabbed column.
+      # Kagu Hyp keys with no plain Mod bind: column width - and =, tabbed
+      # column. Hyp+digits are the slots, in niri/slots.nix.
       hyp = [
         "Mod"
         "Ctrl"
         "Alt"
         "Shift"
       ];
-      workspace =
-        n:
-        let
-          ws = if n == 0 then 10 else n;
-        in
-        bind hyp (toString n) { focus-workspace = ws; } "Workspace ${toString ws}";
-      kaguOnly = map workspace (lib.range 0 9) ++ [
+      kaguOnly = [
         (bind hyp "Minus" { set-column-width = "-10%"; } "Narrower Column")
         (bind hyp "Equal" { set-column-width = "+10%"; } "Wider Column")
         (bind hyp "W" { toggle-column-tabbed-display = [ ]; } "Tabbed Column")
