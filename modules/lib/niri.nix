@@ -92,10 +92,16 @@
         key = window-left;
         title = "Switch Left";
         category = "navigation";
-        kagu = {
-          mods = hyp;
-          key = "H";
-        };
+        kagu = [
+          {
+            mods = hyp;
+            key = "H";
+          }
+          {
+            mods = hyp;
+            key = "Left";
+          }
+        ];
         action.move-column-left = [ ];
       }
       {
@@ -106,10 +112,16 @@
         key = window-right;
         title = "Switch Right";
         category = "navigation";
-        kagu = {
-          mods = hyp;
-          key = "L";
-        };
+        kagu = [
+          {
+            mods = hyp;
+            key = "L";
+          }
+          {
+            mods = hyp;
+            key = "Right";
+          }
+        ];
         action.move-column-right = [ ];
       }
       {
@@ -205,7 +217,7 @@
         category = "monitors";
         kagu = {
           mods = hyp;
-          key = "Left";
+          key = "Comma";
         };
         action.move-column-to-monitor-left = [ ];
       }
@@ -220,7 +232,7 @@
         category = "monitors";
         kagu = {
           mods = hyp;
-          key = "Right";
+          key = "Period";
         };
         action.move-column-to-monitor-right = [ ];
       }
