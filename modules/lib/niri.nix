@@ -44,10 +44,6 @@
             mods = os;
             key = "Left";
           }
-          {
-            mods = hyp;
-            key = "H";
-          }
         ];
         action.focus-column-left = [ ];
       }
@@ -60,10 +56,6 @@
           {
             mods = os;
             key = "Right";
-          }
-          {
-            mods = hyp;
-            key = "L";
           }
         ];
         action.focus-column-right = [ ];
@@ -102,7 +94,7 @@
         category = "navigation";
         kagu = {
           mods = hyp;
-          key = "Left";
+          key = "H";
         };
         action.move-column-left = [ ];
       }
@@ -116,7 +108,7 @@
         category = "navigation";
         kagu = {
           mods = hyp;
-          key = "Right";
+          key = "L";
         };
         action.move-column-right = [ ];
       }
@@ -211,6 +203,10 @@
         key = window-left;
         title = "Move To Monitor Left";
         category = "monitors";
+        kagu = {
+          mods = hyp;
+          key = "Left";
+        };
         action.move-column-to-monitor-left = [ ];
       }
       {
@@ -222,6 +218,10 @@
         key = window-right;
         title = "Move To Monitor Right";
         category = "monitors";
+        kagu = {
+          mods = hyp;
+          key = "Right";
+        };
         action.move-column-to-monitor-right = [ ];
       }
       {
