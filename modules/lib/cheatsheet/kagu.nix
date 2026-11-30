@@ -59,124 +59,64 @@ let
       lib.length ks != 36
     ) "cheatsheet/kagu: a layer needs 36 keys, got ${toString (lib.length ks)}" ks;
 
-  # W+F types Esc and U+Y types Enter, on the layers that keep the letters.
-  combos = [
-    {
-      keys = [
-        1
-        2
-      ];
-      k = esc;
-    }
-    {
-      keys = [
-        7
-        8
-      ];
-      k = ret;
-    }
-  ];
-
-  # App and Os share their keys: the hold adds Ctrl or Super to every one.
-  modKeys = keys [
-    "Q  W  F  P  B         J  ;        ${up}    '         '"
-    "A  R  S  T  G         [  ${left}  ${down}  ${right}  ]"
-    "Z  X  C  D  V         K  H        ,        .         /"
-    "${bksp}  --  --       --  ${space}  --"
-  ];
-
   layers = {
     base = {
       name = "Base";
-      subtitle = "Colemak-DH, home row mods";
+      subtitle = "Colemak-DH, home row mods, one-shot thumbs";
       accent = "#4a9eff";
-      inherit combos;
       keys = keys [
-        "Q           W       F           P           B     J  L           U      Y       '"
-        "A@${shift}  R@Ctrl  S@Alt       T@${super}  G     M  N@${super}  E@Alt  I@Ctrl  O@${shift}"
-        "Z@Sys       X@Mou   C@Ctrl+app  D@Super+os  V     K  H@Super+os  ,@Ctrl+app  .  /@Sys"
-        "${bksp}  ${shift}@${shift}  Lwr@Lwr     Rse@Rse  ${space}  Hyp"
+        "Q           W       F      P           B     J  L           U      Y       '"
+        "A@${shift}  R@Ctrl  S@Alt  T@${super}  G     M  N@${super}  E@Alt  I@Ctrl  O@${shift}"
+        "Z           X       C      D           V     K  H           ,      .       /"
+        "${bksp}  ${ret}@${shift}  Lwr@Lwr     Rse@Rse  ${space}  Hyp"
       ];
     };
 
     rse = {
       name = "Rse";
-      subtitle = "Numbers and navigation";
+      subtitle = "Numbers, navigation and Bluetooth";
       accent = "#a855f7";
       keys = keys [
-        "--        7       8      9           --    Home  word^$$mdi:arrow-collapse-left$$  ${up}  word^$$mdi:arrow-collapse-right$$  End"
-        "${shift}  4@Ctrl  5@Alt  6@${super}  --    back^$$mdi:arrow-u-left-top$$  ${left}  ${down}  ${right}  fwd^$$mdi:arrow-u-right-top$$"
-        "0         1       2      3           --    prev tab^$$mdi:tab-minus$$  ✦ [  ✦ \\  ✦ ]  next tab^$$mdi:tab-plus$$"
-        "${esc}  --  ${ret}    ##  --  --"
+        "--  7  8  9  0^${bt}    Home  word^$$mdi:arrow-collapse-left$$  ${up}  word^$$mdi:arrow-collapse-right$$  End"
+        "--  4  5  6  1^${bt}    back^$$mdi:arrow-u-left-top$$  ${left}  ${down}  ${right}  fwd^$$mdi:arrow-u-right-top$$"
+        "--  1  2  3  2^${bt}    prev tab^$$mdi:tab-minus$$  ✦ [  ✦ \\  ✦ ]  next tab^$$mdi:tab-plus$$"
+        "--  0  clear^$$mdi:bluetooth-off$$    ##  --  --"
       ];
     };
 
     lwr = {
       name = "Lwr";
-      subtitle = "Symbols";
+      subtitle = "Symbols, outer thumb enters Game";
       accent = "#f59e0b";
       keys = keys [
-        "~             ^       @      $           %     &  /           \\     |       `"
-        "${esc}@${shift}  <@Ctrl  [@Alt  (@${super}  {     -  _@${super}  :@Alt  ;@Ctrl  #@${shift}"
-        "--            >       ]      )           }     +  =           ?      !       \""
-        "--  --  ##    $$mdi:keyboard-tab-reverse$$  ${tab}  --"
-      ];
-    };
-
-    mou = {
-      name = "Mou";
-      subtitle = "Hold X: left-hand shortcuts, right hand on the mouse";
-      accent = "#06b6d4";
-      keys = keys [
-        "tty 2^C+A F2  --     --     --     --       --  --  --  --  --"
-        "tty 3^C+A F3  --     Ctl S  Ctl T  --       --  --  --  --  --"
-        "Ctl Z         ##     Ctl C  --     Ctl V    --  --  --  --  --"
-        "▽  --  --    --  --  --"
-      ];
-    };
-
-    app = {
-      name = "App";
-      subtitle = "Hold C or , : every key is sent with Ctrl";
-      accent = "#22c55e";
-      inherit combos;
-      keys = modKeys;
-    };
-
-    os = {
-      name = "Os";
-      subtitle = "Hold D or H : every key is sent with Super, niri labels below";
-      accent = "#14b8a6";
-      inherit combos;
-      keys = keys [
-        "Q@close  W        F@max     P@shot   B@browser     J         ;             ${up}@focus     '              '"
-        "A        R@width  S         T        G             [@stack   ${left}@focus  ${down}@focus  ${right}@focus  ]@stack"
-        "Z        X        C@center  D@menu   V@float       K         H             ,              .              /"
-        "${bksp}  --  --       --  ${space}@layout  --"
+        "~       ^  @  $  %     &  /  \\  |  `"
+        "${esc}  <  [  (  {     -  _  :   ;  #"
+        "*       >  ]  )  }     +  =  ?   !  \""
+        "Game  --  ##    $$mdi:keyboard-tab-reverse$$  ${tab}  --"
       ];
     };
 
     hyp = {
       name = "Hyp";
-      subtitle = "Ctrl+Alt+Shift+Super (✦): niri moves, monitors and app slots";
+      subtitle = "Hold the right outer thumb: Ctrl+Alt+Shift+Super (✦), for niri";
       accent = "#f43f5e";
       keys = keys [
-        "✦ Q@exit  ✦ W  ✦ F@full  ✦ P@power  ✦ B     ✦ 1@todo  ✦ 2@notes  ✦ 3@mail  ✦ 4@web  ✦ 5@habit"
-        "✦ A  ✦ R@res  ✦ S  ✦ T@term  ✦ G@ganymede  --   ✦ ${left}@move  ✦ ${up}@move  ✦ ${right}@move  --"
-        "✦ Z@to mon ←  ✦ X@to mon →  ✦ C@cal  ✦ D  ✦ V@float ↔     --   ✦ ;@mon ←  ✦ ${down}@move  ✦ '@mon →  --"
-        "✦ ${esc}  --  ✦ ${tab}@overview      ✦ ${ret}  ✦ ${space}@help  ##"
+        "✦ ${left}@move  ✦ 7@ws  ✦ 8@ws  ✦ 9@ws  ✦ ${right}@move     ✦ C@center  ✦ Q@close  ✦ ${up}@move  ✦ O@overview  ✦ F@max"
+        "✦ H@focus  ✦ 4@ws  ✦ 5@ws  ✦ 6@ws  ✦ L@focus     ✦ R@width  ✦ ${left}@move  ✦ ${down}@move  ✦ ${right}@move  ✦ V@float"
+        "✦ T@term  ✦ 1@ws  ✦ 2@ws  ✦ 3@ws  ✦ D@menu     ✦ -@narrow  ✦ =@wide  ✦ W@tabs  ✦ M@full  ✦ P@shot"
+        "✦ [@consume  ✦ 0@ws 10  ✦ ]@expel     --  --  ##"
       ];
     };
 
     game = {
       name = "Game";
-      subtitle = "Dofus, one hand: plain keys, no hold-taps. Right half (▽) is Base";
+      subtitle = "Dofus, left hand: plain keys, Shift for 6-0. Right half (▽) is Base";
       accent = "#84cc16";
       keys = keys [
-        "1         2     3    4       5         ▽  ▽  ▽  ▽  ▽"
-        "6         7     8    9       0         ▽  ▽  ▽  ▽  ▽"
-        "${shift}  Ctrl  Alt  ${tab}  ${ret}    ▽  ▽  ▽  ▽  ▽"
-        "${esc}  ${space}@end turn  Menu@hold    ▽  ▽  ▽"
+        "6^1      7^2      8^3      9^4      0^5        ▽  ▽  ▽  ▽  ▽"
+        "C 6^C 1  C 7^C 2  C 8^C 3  C 9^C 4  C 0^C 5    ▽  ▽  ▽  ▽  ▽"
+        "~        --       --       --       --         ▽  ▽  ▽  ▽  ▽"
+        "${shift}  F1@end turn  Menu@hold    ▽  ▽  ▽"
       ];
     };
 
@@ -185,22 +125,10 @@ let
       subtitle = "Hold Menu in Game: Dofus windows";
       accent = "#eab308";
       keys = keys [
-        "Base@leave  M@map  G@guild  F@friends  J@jobs    ▽  ▽  ▽  ▽  ▽"
-        "I@invent.   C@chars  S@spells  Q@quests  H@havre-sac    ▽  ▽  ▽  ▽  ▽"
-        "▽  ▽  ▽  ▽  ▽    ▽  ▽  ▽  ▽  ▽"
+        "${esc}     M@map      G@guild    F@friends  J@jobs         ▽  ▽  ▽  ▽  ▽"
+        "I@invent.  C@chars    S@spells   Q@quests   H@havre-sac    ▽  ▽  ▽  ▽  ▽"
+        "${super} 8  C+S A  C+S E  C+S C  Base@leave    ▽  ▽  ▽  ▽  ▽"
         "▽  ▽  ##    ▽  ▽  ▽"
-      ];
-    };
-
-    sys = {
-      name = "Sys";
-      subtitle = "Hold Z or / : Bluetooth profiles, G enters the game layer";
-      accent = "#8b5cf6";
-      keys = keys [
-        "0^${bt}  1^${bt}  2^${bt}  --  --    --  --  --  --  --"
-        "clear^$$mdi:bluetooth-off$$  --  --  --  Game    --  --  --  --  --"
-        "##  --  --  --  --    --  --  --  --  --"
-        "--  --  --    --  --  --"
       ];
     };
   };
@@ -210,15 +138,11 @@ let
     title = "Kagu";
     keyboard = "kagu";
     inherit (layers.${lib.head names}) accent;
-    footer = "Big label: tap. Small label below: hold, or the niri action on Os and Hyp. Filled key: the hold that opened the layer.";
+    footer = "Big label: tap. Small label above: shifted or Bluetooth. Small label below: hold, or the niri action on Hyp. Filled key: the hold that opened the layer.";
     legend = [
       {
-        key = "W F";
-        label = "Esc";
-      }
-      {
-        key = "U Y";
-        label = "Enter";
+        key = "✦";
+        label = "Ctrl+Alt+Shift+Super";
       }
     ];
     layers = map (n: layers.${n}) names;
@@ -226,17 +150,11 @@ let
 in
 {
   flake.lib.cheatsheets = {
-    kagu-typing = page 1 "Typing layers" [
+    kagu-typing = page 1 "Typing and niri layers" [
       "base"
       "rse"
       "lwr"
-      "mou"
-    ];
-    kagu-holds = page 2 "Modifier layers" [
-      "app"
-      "os"
       "hyp"
-      "sys"
     ];
     kagu-game = page 3 "Game layers" [
       "game"
