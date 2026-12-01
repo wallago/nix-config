@@ -1,7 +1,7 @@
 { inputs, self, ... }:
 {
   flake.nixosModules.skimmer =
-    { config, pkgs, ... }:
+    { config, ... }:
     let
       prefs = config.preferences.skimmer;
     in
