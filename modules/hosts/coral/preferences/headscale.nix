@@ -11,7 +11,7 @@
         acceptTerms = true;
         certs."vpn.wallago.xyz" = {
           dnsProvider = "cloudflare";
-          # Holds `CF_DNS_API_TOKEN=<token>` (Zone → DNS → Edit on wallago.xyz).
+          # Holds `CLOUDFLARE_DNS_API_TOKEN=<token>` (Zone → DNS → Edit on wallago.xyz).
           environmentFile = config.sops.secrets."cloudflare-dns-token".path;
           group = "nginx";
         };
