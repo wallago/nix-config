@@ -107,6 +107,9 @@ Things to know:
 - **Disk:** use the target's own `/dev/disk/by-id/…` path from step 1.
 - **No dev shell** comes with `flakeModules.default`; add one if the repo's
   `.envrc` runs `use flake`.
+- **Recipes:** `just` runs against the flake in the current directory, so an
+  add-on repo needs its own copy of the `install` and `switch-remote` recipes
+  from this repo's `justfile`. They work unchanged there.
 
 ## 3. Secrets
 
