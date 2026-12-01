@@ -102,7 +102,7 @@ let
       accent = "#f43f5e";
       keys = keys [
         "✦ ,@to mon ←  ✦ 7  ✦ 8@ganymede  ✦ 9@res  ✦ .@to mon →     ✦ C@center  ✦ Q@close  ✦ ${up}@move  ✦ O@overview  ✦ F@max"
-        "✦ H@move  ✦ 4@web  ✦ 5@habit  ✦ 6@cal  ✦ L@move     ✦ R@width  ✦ ${left}@move  ✦ ${down}@move  ✦ ${right}@move  ✦ V@float"
+        "✦ H@mon ←  ✦ 4@web  ✦ 5@habit  ✦ 6@cal  ✦ L@mon →     ✦ R@width  ✦ ${left}@move  ✦ ${down}@move  ✦ ${right}@move  ✦ V@float"
         "✦ T@term  ✦ 1@todo  ✦ 2@notes  ✦ 3@mail  ✦ D@menu     ✦ -@narrow  ✦ =@wide  ✦ W@tabs  ✦ M@full  ✦ P@shot"
         "✦ [@consume  ✦ 0@slot term  ✦ ]@expel     --  --  ##"
       ];
