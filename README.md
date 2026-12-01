@@ -63,6 +63,8 @@ just update           # update flake inputs
 just secret <file>    # edit a sops-encrypted secret
 ```
 
+To install a new machine, here or in a separate repo built on these modules, see [Deploying a new host](docs/new-host.md).
+
 ## License
 
 Personal config — feel free to copy patterns; no warranty implied. See [LICENSE](LICENSE).
