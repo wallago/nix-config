@@ -1100,11 +1100,11 @@
         "rust-overlay": "rust-overlay_4"
       },
       "locked": {
-        "lastModified": 1795759958,
-        "narHash": "sha256-exO6MEyaXqknr5/HIUTynudMm6fyAKQOWIF82g3gCa8=",
+        "lastModified": 1796147932,
+        "narHash": "sha256-xbNyHk6vevhUAzimHUiPucVRa8tNrDfjIbYzOkE7KmM=",
         "owner": "wallago",
         "repo": "skimmer",
-        "rev": "57faef45708c61cd0f568f79d58ad08f6640c3b3",
+        "rev": "dc9d65233af360aed35fbef1265176610b046aca",
         "type": "github"
       },
       "original": {
