@@ -134,16 +134,21 @@ just install <host>     # nixos-anywhere: partition, install, reboot
 updating an installed host, not for installing: on the live key it only
 activates in RAM and fails at the bootloader.
 
-The install has to reach the key on its external network address
-(`tailscale ip -4 provision`). The `install` recipe in this repo still targets
-the key's old WireGuard address (`10.200.0.254`), so either point it at that
-IP or run the `nixos-anywhere` line by hand with `--target-host root@<ip>`.
+`just install <host>` finds the key with `tailscale ip -4 provision`; pass an
+address to override it: `just install <host> 100.64.0.7`.
 
 ## 5. After the first boot
 
 ```bash
 just ext-nodes   # the host is online with tag:external
 ssh -p 2222 <user>@<host>.ext.internal
+```
+
+Later updates go over ssh (port defaults to 2222):
+
+```bash
+just switch-remote <host> <user>@<host>.ext.internal
+just switch-remote <host> <ssh-alias> 2201
 ```
 
 The node name is fixed when the host first registers. To rename it later:
