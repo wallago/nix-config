@@ -94,7 +94,7 @@
         category = "navigation";
         kagu = {
           mods = hyp;
-          key = "H";
+          key = "Left";
         };
         action.move-column-left = [ ];
       }
@@ -108,7 +108,7 @@
         category = "navigation";
         kagu = {
           mods = hyp;
-          key = "L";
+          key = "Right";
         };
         action.move-column-right = [ ];
       }
@@ -162,6 +162,10 @@
         key = window-left;
         title = "Focus Monitor Left";
         category = "monitors";
+        kagu = {
+          mods = hyp;
+          key = "H";
+        };
         action.focus-monitor-left = [ ];
       }
       {
@@ -172,6 +176,10 @@
         key = window-right;
         title = "Focus Monitor Right";
         category = "monitors";
+        kagu = {
+          mods = hyp;
+          key = "L";
+        };
         action.focus-monitor-right = [ ];
       }
       {
@@ -205,7 +213,7 @@
         category = "monitors";
         kagu = {
           mods = hyp;
-          key = "Left";
+          key = "Comma";
         };
         action.move-column-to-monitor-left = [ ];
       }
@@ -220,7 +228,7 @@
         category = "monitors";
         kagu = {
           mods = hyp;
-          key = "Right";
+          key = "Period";
         };
         action.move-column-to-monitor-right = [ ];
       }
