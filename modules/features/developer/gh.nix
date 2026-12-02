@@ -9,16 +9,28 @@
           pkgs.jq
         ];
         text = ''
-          # Usage: gh setup [--ci] [REPO]  (defaults to the repo in cwd)
+          # Usage: gh setup [--ci] [--free] [REPO]  (defaults to the repo in cwd)
           # --ci: a PR needs the `CI` check green before it can merge. The repo's
           #       workflow must have a job named `CI` that gathers all the others.
+          # --free: owner is on GitHub Free. On a private repo, skip what Free
+          #         rejects there (auto-merge, the default-branch ruleset).
+          #         Public repos get everything.
           # Safe to re-run: the ruleset is replaced by what the flags describe.
           ci=false
-          if [ "''${1:-}" = "--ci" ]; then
-            ci=true
-            shift
+          free=false
+          while [ $# -gt 0 ]; do
+            case "$1" in
+              --ci) ci=true; shift ;;
+              --free) free=true; shift ;;
+              *) break ;;
+            esac
+          done
+          read -r repo private < <(gh repo view ''${1:+"$1"} \
+            --json nameWithOwner,isPrivate -q '"\(.nameWithOwner) \(.isPrivate)"')
+          limited=false
+          if [ "$free" = true ] && [ "$private" = true ]; then
+            limited=true
           fi
-          repo="$(gh repo view ''${1:+"$1"} --json nameWithOwner -q .nameWithOwner)"
 
           gh repo edit "$repo" \
             --enable-squash-merge \
@@ -26,11 +38,14 @@
             --enable-merge-commit=false \
             --enable-rebase-merge=false \
             --delete-branch-on-merge \
-            --enable-auto-merge \
             --allow-update-branch \
             --enable-wiki=false \
             --enable-projects=false \
             --enable-discussions=false
+
+          if [ "$limited" = false ]; then
+            gh repo edit "$repo" --enable-auto-merge
+          fi
 
           gh repo edit "$repo" \
             --enable-secret-scanning \
@@ -39,6 +54,11 @@
 
           gh api --method PUT "repos/$repo/vulnerability-alerts"
           gh api --method PUT "repos/$repo/automated-security-fixes"
+
+          if [ "$limited" = true ]; then
+            echo "free plan, private repo: skipped auto-merge and the default-branch ruleset for $repo"
+            exit 0
+          fi
 
           # shellcheck disable=SC2016
           ruleset="$(jq -n --argjson ci "$ci" '
@@ -128,7 +148,7 @@
               gh setup "$1"'';
 
             # Apply preset settings + default-branch ruleset
-            # Example: gh setup  |  gh setup --ci wallago/foo
+            # Example: gh setup  |  gh setup --ci wallago/foo  |  gh setup --free my-org/foo
             setup = "!gh-repo-setup \"$@\"";
           };
         };
