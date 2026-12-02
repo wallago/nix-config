@@ -26,6 +26,7 @@
         self.nixosModules.secretsAnemone
 
         self.nixosModules.wireguardClient
+        self.nixosModules.monitoringNode
         self.nixosModules.disko
         self.diskoConfigurations.hostAnemone
 

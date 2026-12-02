@@ -27,6 +27,7 @@
         self.nixosModules.intel
         self.nixosModules.wireguardServer
         self.nixosModules.headscaleServer
+        self.nixosModules.headscaleClient
         self.nixosModules.miniflux
         self.nixosModules.syncthing
         self.nixosModules.nginxReverseProxy
@@ -34,6 +35,7 @@
         self.nixosModules.atuinServer
         self.nixosModules.atuinClient
         self.nixosModules.skimmer
+        self.nixosModules.monitoringServer
 
         self.nixosModules.preferencesMinifluxCoral
         self.nixosModules.preferencesSkimmerCoral
