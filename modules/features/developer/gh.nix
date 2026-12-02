@@ -4,15 +4,23 @@
     let
       repoSetup = pkgs.writeShellApplication {
         name = "gh-repo-setup";
-        runtimeInputs = [ pkgs.gh ];
+        runtimeInputs = [
+          pkgs.gh
+          pkgs.jq
+        ];
         text = ''
-          # Usage: gh setup [--free] [REPO]  (defaults to the repo in cwd)
+          # Usage: gh setup [--ci] [--free] [REPO]  (defaults to the repo in cwd)
+          # --ci: a PR needs the `CI` check green before it can merge. The repo's
+          #       workflow must have a job named `CI` that gathers all the others.
           # --free: owner is on GitHub Free. On a private repo, skip what Free
           #         rejects there (auto-merge, the default-branch ruleset).
           #         Public repos get everything.
+          # Safe to re-run: the ruleset is replaced by what the flags describe.
+          ci=false
           free=false
           while [ $# -gt 0 ]; do
             case "$1" in
+              --ci) ci=true; shift ;;
               --free) free=true; shift ;;
               *) break ;;
             esac
@@ -52,19 +60,43 @@
             exit 0
           fi
 
-          gh api --method POST "repos/$repo/rulesets" --input - <<'EOF'
-          {
-            "name": "protect-default-branch",
-            "target": "branch",
-            "enforcement": "active",
-            "conditions": { "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] } },
-            "rules": [
-              { "type": "deletion" },
-              { "type": "non_fast_forward" },
-              { "type": "required_linear_history" }
+          # shellcheck disable=SC2016
+          ruleset="$(jq -n --argjson ci "$ci" '
+            [
+              { type: "deletion" },
+              { type: "non_fast_forward" },
+              { type: "required_linear_history" },
+              { type: "pull_request", parameters: {
+                  required_approving_review_count: 0,
+                  dismiss_stale_reviews_on_push: false,
+                  require_code_owner_review: false,
+                  require_last_push_approval: false,
+                  required_review_thread_resolution: true,
+                  allowed_merge_methods: ["squash"]
+              } }
             ]
-          }
-          EOF
+            + (if $ci then [
+              { type: "required_status_checks", parameters: {
+                  strict_required_status_checks_policy: false,
+                  required_status_checks: [ { context: "CI" } ]
+              } }
+            ] else [] end)
+            | {
+                name: "protect-default-branch",
+                target: "branch",
+                enforcement: "active",
+                conditions: { ref_name: { include: ["~DEFAULT_BRANCH"], exclude: [] } },
+                rules: .
+              }
+          ')"
+
+          id="$(gh api "repos/$repo/rulesets?includes_parents=false" \
+            --jq '.[] | select(.name == "protect-default-branch") | .id')"
+          if [ -n "$id" ]; then
+            gh api --method PUT "repos/$repo/rulesets/$id" --input - <<<"$ruleset"
+          else
+            gh api --method POST "repos/$repo/rulesets" --input - <<<"$ruleset"
+          fi
         '';
       };
     in
@@ -116,7 +148,7 @@
               gh setup "$1"'';
 
             # Apply preset settings + default-branch ruleset
-            # Example: gh setup  |  gh setup wallago/foo  |  gh setup --free my-org/foo
+            # Example: gh setup  |  gh setup --ci wallago/foo  |  gh setup --free my-org/foo
             setup = "!gh-repo-setup \"$@\"";
           };
         };
