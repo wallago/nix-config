@@ -94,6 +94,13 @@ boot HOST=host:
 test HOST=host:
     nh os test {{ flake }} --hostname {{ HOST }}
 
+# Switch a remote machine over ssh. TARGET is an ssh alias or user@address,
+# e.g. `just switch-remote lab-1 admin@lab-1.ext.internal` or `... lab-1-wg1 2201`
+[confirm]
+[group('apply')]
+switch-remote HOST TARGET PORT='2222':
+    NIX_SSHOPTS="-p {{ PORT }}" nh os switch {{ flake }} --hostname {{ HOST }} --target-host {{ TARGET }}
+
 # ── Security ──────────────────────────────────────────────────
 
 # Verify if secure boot is well installed
@@ -123,17 +130,17 @@ secrets-rotate:
 # Mint the shared key for the provisioning ISO (then store it with `just secret provision-iso`)
 [group('external')]
 ext-iso-key:
-    ssh coral-wg0 sudo ext-key provision
+    ssh -t coral-wg0 sudo ext-key provision
 
 # Mint a single-use key that joins one client PC as tag:external
 [group('external')]
 ext-client-key:
-    ssh coral-wg0 sudo ext-key client
+    ssh -t coral-wg0 sudo ext-key client
 
 # List the machines on the external network
 [group('external')]
 ext-nodes:
-    ssh coral-wg0 sudo headscale nodes list
+    ssh -t coral-wg0 sudo headscale nodes list
 
 # ── Garbage collection ────────────────────────────────────────
 
@@ -236,9 +243,16 @@ ci:
 # # to rm
 #
 # # Install NixOS on a remote host using nixos-anywhere, seeding the sops age key
-install flake:
+# TARGET defaults to the provisioning key on the external network.
+install flake TARGET='':
     #!/usr/bin/env bash
     set -euo pipefail
+
+    target="{{ TARGET }}"
+    if [ -z "$target" ]; then
+      target="$(tailscale ip -4 provision)"
+    fi
+    echo "Installing {{ flake }} on root@$target"
 
     tmp=$(mktemp -d)
     trap 'rm -rf "$tmp"' EXIT
@@ -264,4 +278,4 @@ install flake:
       --flake ".#{{ flake }}" \
       --extra-files "$tmp" \
       --ssh-port 2222 \
-      --target-host "root@10.200.0.254"
+      --target-host "root@$target"

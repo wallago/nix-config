@@ -101,10 +101,10 @@ let
       subtitle = "Hold the right outer thumb: Ctrl+Alt+Shift+Super (✦), for niri";
       accent = "#f43f5e";
       keys = keys [
-        "✦ ${left}@move  ✦ 7@ws  ✦ 8@ws  ✦ 9@ws  ✦ ${right}@move     ✦ C@center  ✦ Q@close  ✦ ${up}@move  ✦ O@overview  ✦ F@max"
-        "✦ H@focus  ✦ 4@ws  ✦ 5@ws  ✦ 6@ws  ✦ L@focus     ✦ R@width  ✦ ${left}@move  ✦ ${down}@move  ✦ ${right}@move  ✦ V@float"
-        "✦ T@term  ✦ 1@ws  ✦ 2@ws  ✦ 3@ws  ✦ D@menu     ✦ -@narrow  ✦ =@wide  ✦ W@tabs  ✦ M@full  ✦ P@shot"
-        "✦ [@consume  ✦ 0@ws 10  ✦ ]@expel     --  --  ##"
+        "✦ ,@to mon ←  ✦ 7  ✦ 8@ganymede  ✦ 9@res  ✦ .@to mon →     ✦ C@center  ✦ Q@close  ✦ ${up}@move  ✦ O@overview  ✦ F@max"
+        "✦ H@mon ←  ✦ 4@web  ✦ 5@habit  ✦ 6@cal  ✦ L@mon →     ✦ R@width  ✦ ${left}@move  ✦ ${down}@move  ✦ ${right}@move  ✦ V@float"
+        "✦ T@term  ✦ 1@todo  ✦ 2@notes  ✦ 3@mail  ✦ D@menu     ✦ -@narrow  ✦ =@wide  ✦ W@tabs  ✦ M@full  ✦ P@shot"
+        "✦ [@consume  ✦ 0@slot term  ✦ ]@expel     --  --  ##"
       ];
     };
 
@@ -127,7 +127,7 @@ let
       keys = keys [
         "${esc}     M@map      G@guild    F@friends  J@jobs         ▽  ▽  ▽  ▽  ▽"
         "I@invent.  C@chars    S@spells   Q@quests   H@havre-sac    ▽  ▽  ▽  ▽  ▽"
-        "${super} 8  C+S A  C+S E  C+S C  Base@leave    ▽  ▽  ▽  ▽  ▽"
+        "${super} 8  C+S A  C+S E  ${super} 4  Base@leave    ▽  ▽  ▽  ▽  ▽"
         "▽  ▽  ##    ▽  ▽  ▽"
       ];
     };
