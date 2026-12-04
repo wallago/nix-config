@@ -28,6 +28,7 @@
         imv
         mpv
         pavucontrol
+        stremio-linux-shell
         wl-clipboard
       ];
     };
