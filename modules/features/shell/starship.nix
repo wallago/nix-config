@@ -16,6 +16,14 @@
             shell = [ "jj-starship" ];
             format = "$output ";
           };
+          # Most recent tag reachable from HEAD; git_commit only shows a tag when HEAD is on it.
+          custom.last_tag = {
+            when = "git describe --tags --abbrev=0 >/dev/null 2>&1";
+            command = "git describe --tags --abbrev=0 2>/dev/null";
+            symbol = " ";
+            style = "bold yellow";
+            format = "[$symbol$output]($style) ";
+          };
         };
       };
 
