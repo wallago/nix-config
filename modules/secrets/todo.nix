@@ -1,7 +1,9 @@
 {
-  flake.nixosModules.secretsTodoServer = {
+  flake.nixosModules.secretsTodoServer = { config, ... }: {
     sops.secrets = {
-      todoToken = { };
+      todoToken = {
+        owner = config.preferences.user.name;
+      };
       todoReadToken = { };
     };
   };
