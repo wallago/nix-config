@@ -1,6 +1,13 @@
 { self, ... }:
 let
   inherit (self.lib) headscale;
+
+  # The host's Headscale prefs, keyed so a host that is both server and
+  # client (coral) loads them once instead of declaring everything twice.
+  hostPrefsFor = hostName: {
+    key = "preferencesHeadscale-${hostName}";
+    imports = [ self.nixosModules."preferencesHeadscale${self.lib.capitalize hostName}" ];
+  };
 in
 {
   flake.nixosModules.headscaleServer =
@@ -13,7 +20,7 @@ in
     }:
     let
       cfg = config.preferences.headscale.server;
-      hostModule = self.nixosModules."preferencesHeadscale${self.lib.capitalize hostName}";
+      hostPrefs = hostPrefsFor hostName;
       admin = "${headscale.user}@";
       ports = lib.concatMapStringsSep "," toString;
 
@@ -21,6 +28,7 @@ in
         tagOwners = {
           "tag:external" = [ admin ];
           "tag:provision" = [ admin ];
+          "tag:monitor" = [ admin ];
         };
         # Only admins initiate. Nothing allows tag:external or tag:provision
         # as a source, so clients can't reach admins or each other.
@@ -34,6 +42,12 @@ in
             action = "accept";
             src = [ admin ];
             dst = [ "tag:provision:${ports headscale.provisionPorts}" ];
+          }
+          {
+            # The monitoring dashboard on coral (monitor.wallago.xyz).
+            action = "accept";
+            src = [ admin ];
+            dst = [ "tag:monitor:443" ];
           }
         ];
       };
@@ -75,7 +89,7 @@ in
     {
       imports = [
         self.nixosModules.headscaleServerOptions
-        hostModule
+        hostPrefs
       ];
 
       services.headscale = {
@@ -119,12 +133,12 @@ in
     }:
     let
       cfg = config.preferences.headscale.client;
-      hostModule = self.nixosModules."preferencesHeadscale${self.lib.capitalize hostName}";
+      hostPrefs = hostPrefsFor hostName;
     in
     {
       imports = [
         self.nixosModules.headscaleClientOptions
-        hostModule
+        hostPrefs
       ];
 
       config = lib.mkMerge [
