@@ -42,6 +42,20 @@
             (node "background-effect" [ ] [ (leaf "blur" true) ])
           ]
         ))
-      ];
+      ]
+      # Typed window rules have no `open-maximized-to-edges` either; plain
+      # `open-maximized` only widens the column and keeps the gaps.
+      ++ map (
+        e:
+        node "window-rule" [ ] [
+          (leaf "match" (
+            lib.filterAttrs (_: v: v != null) {
+              app-id = e.matchAppId;
+              title = e.matchTitle;
+            }
+          ))
+          (leaf "open-maximized-to-edges" true)
+        ]
+      ) (lib.filter (e: e.maximized && e.matchAppId != null) config.preferences.session);
     };
 }

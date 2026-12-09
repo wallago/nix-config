@@ -40,7 +40,6 @@
                 }
               );
             }
-            // lib.optionalAttrs e.maximized { open-maximized = true; }
             // lib.optionalAttrs e.fullscreen { open-fullscreen = true; }
             // lib.optionalAttrs e.floating { open-floating = true; }
             // lib.optionalAttrs (e.workspace != null) { open-on-workspace = e.workspace; }
