@@ -4,10 +4,10 @@
       default = {
         containersForce = true; # Delete containers not declared here
         containers = {
-          Dev = {
-            color = "purple";
-            icon = "circle";
-            id = 2;
+          Entertainment = {
+            color = "red";
+            icon = "chill";
+            id = 1;
           };
           Work = {
             color = "blue";
@@ -29,10 +29,10 @@
       secondary = {
         containersForce = true; # Delete containers not declared here
         containers = {
-          Entertainment = {
-            color = "red";
-            icon = "chill";
-            id = 1;
+          Dev = {
+            color = "purple";
+            icon = "circle";
+            id = 2;
           };
         };
       };

@@ -55,6 +55,7 @@
         secondary.search = {
           force = true; # Enforce declared search engines on each rebuild
           default = "ddg";
+          engines = engine;
         };
       };
     };
