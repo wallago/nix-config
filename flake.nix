@@ -125,6 +125,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    monitor = {
+      url = "github:wallago/monitor";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # ─── RPI ───────────────────────────────────────────────────────────────────
 
     nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
