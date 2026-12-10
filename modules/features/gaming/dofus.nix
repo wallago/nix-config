@@ -142,11 +142,24 @@
         ganymede
       ];
 
-      xdg.desktopEntries.dofus = {
-        name = "Dofus";
-        comment = "Ankama Launcher in a nested X session";
-        exec = "${dofus-niri}/bin/dofus-niri";
-        categories = [ "Game" ];
+      xdg.desktopEntries = {
+        dofus = {
+          name = "Dofus";
+          comment = "Ankama Launcher in a nested X session";
+          exec = "${dofus-niri}/bin/dofus-niri";
+          categories = [ "Game" ];
+        };
+
+        # Google/Apple sign-in returns to the launcher as a zaap:// URL. The
+        # launcher only allows one copy to run, so this second copy passes the
+        # URL to the open launcher and exits. It runs plain `dofus`, not
+        # dofus-niri, so it doesn't start a second Xwayland.
+        zaap = {
+          name = "Ankama Launcher (login link)";
+          exec = "${dofus}/bin/dofus %u";
+          noDisplay = true;
+          mimeType = [ "x-scheme-handler/zaap" ];
+        };
       };
 
       # Ganymede is an app slot on Mod+8 (Kagu Hyp+G).

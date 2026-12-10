@@ -119,6 +119,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Dofus HDV price tracker: sniffer + deals app
+    hdv = {
+      url = "github:wallago/hdv";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    monitor = {
+      url = "github:wallago/monitor";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # ─── RPI ───────────────────────────────────────────────────────────────────
 
     nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";

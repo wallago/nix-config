@@ -24,7 +24,7 @@
     in
     {
       programs.zen-browser.profiles = {
-        secondary = {
+        default = {
           pinsForce = true; # Delete pins not declared here
           inherit pins;
         };

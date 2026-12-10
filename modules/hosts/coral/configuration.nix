@@ -34,6 +34,7 @@
         self.nixosModules.atuinServer
         self.nixosModules.atuinClient
         self.nixosModules.skimmer
+        self.nixosModules.monitor
 
         self.nixosModules.preferencesMinifluxCoral
         self.nixosModules.preferencesSkimmerCoral

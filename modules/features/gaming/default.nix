@@ -5,6 +5,7 @@
       self.nixosModules.gamemode
       self.nixosModules.steam
       self.nixosModules.dofus
+      self.nixosModules.hdv
     ];
   };
 
@@ -14,6 +15,7 @@
       imports = [
         self.homeModules.mangohud
         self.homeModules.dofus
+        self.homeModules.hdv
       ];
 
       home.packages = [

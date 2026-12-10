@@ -22,16 +22,16 @@
       "-e"
       "matcha"
     ];
-    webSecondary = [
+    webMain = [
       "zen-beta"
-      "--name=zen.static"
       "--new-instance"
+      "--name=com.slot.zen.main"
       "-P"
       "secondary"
     ];
-    webMain = [
+    webSecondary = [
       "zen-beta"
-      "--name=com.slot.zen.main"
+      "--name=zen.static"
       "--new-instance"
     ];
     monitor = [
