@@ -1,12 +1,6 @@
-{ inputs, ... }:
 {
   perSystem =
-    {
-      pkgs,
-      system,
-      lib,
-      ...
-    }:
+    { pkgs, lib, ... }:
     let
       banner = pkgs.writeShellApplication {
         name = "project-banner";
@@ -49,9 +43,6 @@
         PROJECT_BANNER = lib.getExe banner;
         packages = with pkgs; [
           just
-
-          inputs.claude-code.packages.${system}.default
-          nodejs # deps of claude
 
           # repo tooling
           typos
