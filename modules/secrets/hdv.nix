@@ -1,7 +1,7 @@
 {
   flake.nixosModules.secretsHdv = { config, ... }: {
     sops.secrets = {
-      supabaseSecretKey = {
+      supabaseHdvSecretKey = {
         owner = config.preferences.user.name;
       };
     };

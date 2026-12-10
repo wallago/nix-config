@@ -94,6 +94,7 @@ in
             mode = "file";
             path = pkgs.writeText "headscale-policy.json" (builtins.toJSON policy);
           };
+          unix_socket_permission = "0770";
         };
       };
 

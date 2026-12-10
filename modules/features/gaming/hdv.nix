@@ -5,6 +5,7 @@
 
     programs.hdv = {
       sniffer.enable = true;
+      scan.enable = true;
       deals.enable = true;
     };
   };
@@ -16,7 +17,7 @@
 
       programs.hdv.sniffer.settings.supabase = {
         url = "https://kphqqjsdrjmjnpkhjoih.supabase.co";
-        key_file = osConfig.sops.secrets.supabaseSecretKey.path;
+        key_file = osConfig.sops.secrets.supabaseHdvSecretKey.path;
       };
 
       # Batches waiting for Supabase (pending.jsonl) survive a reboot.
