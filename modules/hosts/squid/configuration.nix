@@ -39,6 +39,7 @@
         self.nixosModules.lanzaboote
         self.nixosModules.bootEmulatedSystems
         self.nixosModules.docker
+        self.nixosModules.internalKeyboard
 
         self.nixosModules.disko
         self.diskoConfigurations.hostSquid
@@ -68,6 +69,7 @@
           self.homeModules.developer
           self.homeModules.productivity
           self.homeModules.gaming
+          self.homeModules.internalKeyboard
 
           self.homeModules.sshWg0
           self.homeModules.sshWg1
