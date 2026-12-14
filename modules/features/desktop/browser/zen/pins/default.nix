@@ -2,10 +2,10 @@
   flake.homeModules.zenPins =
     { lib, ... }:
     let
-      # Stamp shared workspace/container onto flat pins; number from `start`.
+      # Stamp a shared container onto flat pins; number from `start`. Ids and
+      # workspace come from the attribute path / owning space (zen module).
       mkPins =
         {
-          workspace,
           container,
           start ? 101,
         }:
@@ -14,47 +14,32 @@
           lib.imap0 (
             i: p:
             lib.nameValuePair p.name {
-              inherit (p) id url;
-              inherit workspace container;
+              inherit (p) url;
+              inherit container;
               position = start + i;
             }
           ) pins
         );
 
-      # A collapsible folder plus its child pins (numbered from position + 1).
+      # A collapsible folder with its children nested inside (numbered from
+      # position + 1); they inherit its workspace and folderParentId.
       mkGroup =
         {
-          id,
           name,
-          workspace,
           container,
           position,
         }:
-        children:
-        {
+        children: {
           ${name} = {
-            inherit
-              id
-              workspace
-              container
-              position
-              ;
-            isGroup = true;
+            inherit container position;
             isFolderCollapsed = false;
             editedTitle = true;
+            pins = mkPins {
+              inherit container;
+              start = position + 1;
+            } children;
           };
-        }
-        // lib.listToAttrs (
-          lib.imap1 (
-            i: c:
-            lib.nameValuePair c.name {
-              inherit (c) id url;
-              inherit workspace container;
-              folderParentId = id;
-              position = position + i;
-            }
-          ) children
-        );
+        };
     in
     {
       _module.args = {

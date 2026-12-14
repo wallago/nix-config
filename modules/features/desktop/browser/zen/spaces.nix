@@ -1,6 +1,9 @@
 {
   flake.homeModules.zenSpaces =
+    { config, ... }:
     let
+      # Space ids are derived from the attribute name: look them up, don't copy.
+      spaceId = profile: space: config.programs.zen-browser.profiles.${profile}.spaces.${space}.id;
       mkTheme = r: g: b: {
         type = "gradient";
         colors = [
@@ -22,40 +25,36 @@
         default = {
           spacesForce = true; # Delete spaces not declared here
           spaceRouting = {
-            defaultExternalRoute = "cdd10fab-4fc5-494b-9041-325e5759195b"; # external opens with no match
+            defaultExternalRoute = spaceId "default" "Work"; # external opens with no match
             routes."teams" = {
               reference = "teams.cloud.microsoft";
-              openIn = "cdd10fab-4fc5-494b-9041-325e5759195b";
+              openIn = spaceId "default" "Work";
             };
             routes."twitch" = {
               reference = "twitch.tv";
-              openIn = "c2a98414-f9a5-4c03-971c-f11a5133919d";
+              openIn = spaceId "default" "Entertainment";
             };
           };
           spaces = {
             "Entertainment" = {
-              id = "c2a98414-f9a5-4c03-971c-f11a5133919d";
               position = 1000;
               icon = "📹";
               container = 1;
               theme = mkTheme 120 200 150;
             };
             "Work" = {
-              id = "cdd10fab-4fc5-494b-9041-325e5759195b";
               position = 3000;
               icon = "💼";
               container = 3;
               theme = mkTheme 100 150 200;
             };
             "Shopping" = {
-              id = "78aabdad-8aae-4fe0-8ff0-2a0c6c4ccc24";
               position = 4000;
               icon = "💸";
               container = 4;
               theme = mkTheme 220 180 90;
             };
             "Social" = {
-              id = "c6de089c-410d-4206-961d-ab11f988d40a";
               position = 5000;
               icon = "👥";
               container = 5;
@@ -65,10 +64,9 @@
         };
         secondary = {
           spacesForce = true; # Delete spaces not declared here
-          spaceRouting.defaultExternalRoute = "78e3bba2-c29a-4573-977e-3477a56b0feb"; # external opens with no match
+          spaceRouting.defaultExternalRoute = spaceId "secondary" "Dev"; # external opens with no match
           spaces = {
             "Dev" = {
-              id = "78e3bba2-c29a-4573-977e-3477a56b0feb";
               position = 2000;
               icon = "💻";
               container = 2;
