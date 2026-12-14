@@ -9,6 +9,9 @@
     modules = [
       self.nixosModules.configAnemone
       self.nixosModules.hardwareAnemone
+      self.nixosModules.monitorAgent
+
+      self.nixosModules.preferencesMonitorAnemone
     ];
   };
 

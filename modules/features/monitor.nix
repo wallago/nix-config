@@ -10,10 +10,26 @@
       imports = [ inputs.monitor.nixosModules.default ];
       services.monitor = {
         enable = true;
+        readPower = true;
         settings = {
           server = {
             address = "0.0.0.0";
             port = 5506;
+          };
+          resources = {
+            mounts = [
+              "/"
+              "/boot"
+            ];
+            # Each host's agent token, hashed: run
+            #   openssl rand -hex 32 | tee /dev/stderr | tr -d '\n' | sha256sum | cut -d' ' -f1
+            # The first line is the token: put it in that host's sops file as
+            # monitorAgentSecretKey. The second is its sha256: put it here.
+            agents = {
+              anemone = "54304ff0f84607f8666d38dfdf447bb2b1d5d1b32ad630107c613531f8950b72";
+              cuttlefish = "f71c4afea20be7d34c0eda8e44d2f7d9279549cd463f62d5ff4fffaa9a47aedb";
+              krill = "04d0c71f5e5d7c7555fcd47bcbcafd930edd77f0a8e7886a47f0aca5a40eb8f1";
+            };
           };
           wireguard = {
             interface = "wg0";
@@ -27,6 +43,23 @@
           };
         };
         firewallInterfaces = [ "wg0" ];
+      };
+    };
+
+  flake.nixosModules.monitorAgent =
+    { config, ... }:
+    let
+      prefs = config.preferences.monitor;
+    in
+    {
+      imports = [
+        inputs.monitor.nixosModules.default
+        self.nixosModules.monitorOptions
+      ];
+      services.monitor.agent = {
+        enable = true;
+        inherit (prefs) url;
+        tokenFile = config.sops.secrets.monitorAgentSecretKey.path;
       };
     };
 }

@@ -8,6 +8,9 @@
     modules = [
       self.nixosModules.configCuttlefish
       self.nixosModules.hardwareCuttlefish
+      self.nixosModules.monitorAgent
+
+      self.nixosModules.preferencesMonitorCuttlefish
     ];
   };
 

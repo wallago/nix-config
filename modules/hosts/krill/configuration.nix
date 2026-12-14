@@ -8,6 +8,9 @@
     modules = [
       self.nixosModules.configKrill
       self.nixosModules.hardwareKrill
+      self.nixosModules.monitorAgent
+
+      self.nixosModules.preferencesMonitorKrill
     ];
   };
 

@@ -6,6 +6,7 @@
       self.nixosModules.secretsSyncthing
       self.nixosModules.secretsTodoServer
       self.nixosModules.secretsMindServer
+      self.nixosModules.secretsMonitorAgent
     ];
 
     sops = {
