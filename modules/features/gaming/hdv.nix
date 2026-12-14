@@ -4,8 +4,8 @@
     imports = [ inputs.hdv.nixosModules.default ];
 
     programs.hdv = {
-      sniffer.enable = true;
-      scan.enable = true;
+      sniffer = true;
+      scan = true;
       deals.enable = true;
     };
   };
