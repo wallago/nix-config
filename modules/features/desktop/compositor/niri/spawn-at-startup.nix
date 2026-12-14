@@ -27,6 +27,27 @@
             fi
             sleep 0.25
           done
+          ${lib.optionalString e.maximized ''
+            # Zen (Firefox) re-applies its saved sizemode right after mapping and
+            # un-maximizes itself, undoing `open-maximized-to-edges`. Watch for a
+            # while and maximize once more if the tile is smaller than its output;
+            # the action toggles, so only fire when it really isn't full size.
+            [ -n "$id" ] && for _ in $(seq 1 40); do
+              full=$(${lib.getExe pkgs.jq} -n --argjson i "$id" \
+                --argjson w "$(niri msg --json windows)" \
+                --argjson s "$(niri msg --json workspaces)" \
+                --argjson o "$(niri msg --json outputs)" '
+                  ($w[] | select(.id == $i)) as $win
+                  | ($s[] | select(.id == $win.workspace_id) | .output) as $out
+                  | $o[$out].logical as $l
+                  | $win.layout.tile_size == [$l.width, $l.height]')
+              if [ "$full" = false ]; then
+                niri msg action maximize-window-to-edges --id "$id"
+                break
+              fi
+              sleep 0.25
+            done
+          ''}
           wait
         '';
     in
