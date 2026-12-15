@@ -23,7 +23,6 @@
           coral = "10.100.0.1";
           squid = "10.100.0.2";
           sponge = "10.100.0.3";
-          cuttlefish = "10.100.0.4";
           krill = "10.100.0.5";
           anemone = "10.100.0.7";
         };
@@ -94,7 +93,6 @@
         }
         // {
           squid.interfaces = wgIface "squid";
-          cuttlefish.interfaces = wgIface "cuttlefish";
         }
         // lib.genAttrs homeHosts (host: {
           interfaces = {

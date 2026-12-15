@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        host: [coral, sponge, squid, krill, cuttlefish]
+        host: [coral, sponge, squid, krill]
     steps:
       - uses: actions/checkout@v7
       - name: Configure Attic
