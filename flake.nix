@@ -97,7 +97,7 @@
 
     # Repo builder
     praline = {
-      url = "github:wallago/praline/v0.4.1";
+      url = "github:wallago/praline/v0.5.1";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.claude-code.follows = "claude-code";
     };
