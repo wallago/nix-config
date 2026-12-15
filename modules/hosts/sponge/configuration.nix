@@ -37,6 +37,7 @@
         self.nixosModules.syncthing
         self.nixosModules.bootEmulatedSystems
         self.nixosModules.docker
+        self.nixosModules.ntfyDesktop
 
         self.nixosModules.disko
         self.diskoConfigurations.hostSponge
