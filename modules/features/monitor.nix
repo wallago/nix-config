@@ -42,6 +42,12 @@
           };
         };
         firewallInterfaces = [ "wg0" ];
+        ntfy = {
+          url = "http://ntfy.wallago.xyz";
+          topic = "monitor";
+          token_file = config.sops.secrets.ntfyMonitorToken.path;
+          click = "https://monitor.wallago.xyz";
+        };
       };
     };
 
