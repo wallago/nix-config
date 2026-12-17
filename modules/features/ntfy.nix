@@ -19,5 +19,7 @@
           auth-default-access = "deny-all";
         };
       };
+
+      networking.firewall.interfaces.wg0.allowedTCPPorts = [ prefs.port ];
     };
 }
