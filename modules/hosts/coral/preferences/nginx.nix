@@ -9,12 +9,12 @@
         "rss.wallago.xyz" = {
           sslCertificateKey = config.sops.secrets."wallago.xyz-ssl-key".path;
           sslCertificate = config.sops.secrets."wallago.xyz-ssl-crt".path;
-          upstream = "http://127.0.0.1:${toString cfg.miniflux.port}";
+          upstream = "http://127.0.0.1:5503";
         };
         "cache.wallago.xyz" = {
           sslCertificateKey = config.sops.secrets."wallago.xyz-ssl-key".path;
           sslCertificate = config.sops.secrets."wallago.xyz-ssl-crt".path;
-          upstream = "http://127.0.0.1:${toString cfg.attic.port}";
+          upstream = "http://127.0.0.1:5504";
           clientMaxBodySize = "0";
         };
         "sync.wallago.xyz" = {
@@ -27,20 +27,10 @@
           sslCertificate = config.sops.secrets."wallago.xyz-ssl-crt".path;
           upstream = "http://127.0.0.1:51488";
         };
-        "todo.wallago.xyz" = {
-          sslCertificateKey = config.sops.secrets."wallago.xyz-ssl-key".path;
-          sslCertificate = config.sops.secrets."wallago.xyz-ssl-crt".path;
-          upstream = "http://10.100.0.5:5505"; # Krill
-        };
-        "mind.wallago.xyz" = {
-          sslCertificateKey = config.sops.secrets."wallago.xyz-ssl-key".path;
-          sslCertificate = config.sops.secrets."wallago.xyz-ssl-crt".path;
-          upstream = "http://10.100.0.5:5506"; # Krill
-        };
         "vpn.wallago.xyz" = {
           # DNS only, so it needs a public cert, not the Cloudflare Origin one.
           useACMEHost = "vpn.wallago.xyz";
-          upstream = "http://127.0.0.1:${toString cfg.headscale.server.port}";
+          upstream = "http://127.0.0.1:5507";
           proxyWebsockets = true; # tailscale clients upgrade the connection
         };
         "skimmer.wallago.xyz" = {
@@ -53,11 +43,21 @@
           sslCertificate = config.sops.secrets."wallago.xyz-ssl-crt".path;
           upstream = "http://127.0.0.1:5506";
         };
+        "todo.wallago.xyz" = {
+          sslCertificateKey = config.sops.secrets."wallago.xyz-ssl-key".path;
+          sslCertificate = config.sops.secrets."wallago.xyz-ssl-crt".path;
+          upstream = "http://10.100.0.5:5505";
+        };
+        "mind.wallago.xyz" = {
+          sslCertificateKey = config.sops.secrets."wallago.xyz-ssl-key".path;
+          sslCertificate = config.sops.secrets."wallago.xyz-ssl-crt".path;
+          upstream = "http://10.100.0.5:5506";
+        };
         "ntfy.wallago.xyz" = {
           sslCertificateKey = config.sops.secrets."wallago.xyz-ssl-key".path;
           sslCertificate = config.sops.secrets."wallago.xyz-ssl-crt".path;
-          upstream = "http://10.100.0.5:2586"; # Krill
-          proxyWebsockets = true; # phone and desktop subscribers keep a websocket open
+          upstream = "http://10.100.0.5:5507";
+          proxyWebsockets = true; # subscribers keep a websocket open
         };
       };
     };
