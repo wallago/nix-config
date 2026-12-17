@@ -15,10 +15,6 @@
           ip = "10.100.0.3";
           publicKey = "GHHvXL/R+e/7ofeO01PC5reIrY0W7recbK2KzBjnaXg=";
         };
-        cuttlefish = {
-          ip = "10.100.0.4";
-          publicKey = "Bx8RvmvK2EpC41zqscX4zuw+qjYYWrPB3LrUxk8xg3k=";
-        };
         krill = {
           ip = "10.100.0.5";
           publicKey = "b0TYc2kWNyWNv2HcXAv4FfF0ZKPotvoVz33gKmJuyTA=";

@@ -27,7 +27,6 @@
             # monitorAgentSecretKey. The second is its sha256: put it here.
             agents = {
               anemone = "54304ff0f84607f8666d38dfdf447bb2b1d5d1b32ad630107c613531f8950b72";
-              cuttlefish = "f71c4afea20be7d34c0eda8e44d2f7d9279549cd463f62d5ff4fffaa9a47aedb";
               krill = "04d0c71f5e5d7c7555fcd47bcbcafd930edd77f0a8e7886a47f0aca5a40eb8f1";
             };
           };

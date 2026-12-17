@@ -21,13 +21,12 @@ Public HTTP/HTTPS reaches coral through a port-forward chain: the Box accepts `:
 
 ## Hosts
 
-| Host           | Role                                 | WireGuard    |
-| -------------- | ------------------------------------ | ------------ |
-| **coral**      | Server — nginx reverse proxy, WG hub | `10.100.0.1` |
-| **squid**      | Laptop (roaming)                     | `10.100.0.2` |
-| **sponge**     | Desktop (niri, daily driver)         | `10.100.0.3` |
-| **cuttlefish** | Server (remote, WG client)           | `10.100.0.4` |
-| **krill**      | Server — GitHub Actions runners      | `10.100.0.5` |
+| Host       | Role                                 | WireGuard    |
+| ---------- | ------------------------------------ | ------------ |
+| **coral**  | Server — nginx reverse proxy, WG hub | `10.100.0.1` |
+| **squid**  | Laptop (roaming)                     | `10.100.0.2` |
+| **sponge** | Desktop (niri, daily driver)         | `10.100.0.3` |
+| **krill**  | Server — GitHub Actions runners      | `10.100.0.5` |
 
 Each host is a `nixosConfigurations.<name>` built from its own module under `modules/hosts/<name>/` plus shared modules. LAN addresses live in the config and in the topology diagram.
 

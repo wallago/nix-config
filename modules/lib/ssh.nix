@@ -12,10 +12,6 @@
       user = "wallago";
       port = 2222;
     };
-    cuttlefish = {
-      user = "wallago";
-      port = 2222;
-    };
     krill = {
       user = "wallago";
       port = 2222;
