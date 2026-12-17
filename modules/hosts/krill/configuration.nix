@@ -11,6 +11,7 @@
       self.nixosModules.monitorAgent
 
       self.nixosModules.preferencesMonitorKrill
+      self.nixosModules.preferencesNtfyKrill
     ];
   };
 

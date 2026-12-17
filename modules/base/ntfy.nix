@@ -1,5 +1,5 @@
 {
-  flake.homeModules.ntfyOptions =
+  flake.nixosModules.ntfyOptions =
     { lib, ... }:
     {
       options.preferences.ntfy = {
