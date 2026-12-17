@@ -33,7 +33,7 @@
         self.nixosModules.syncthing
         self.nixosModules.todo
         self.nixosModules.mind
-        self.nixosModules.ntfyServer
+        self.nixosModules.ntfy
 
         self.nixosModules.disko
         self.diskoConfigurations.hostKrill
