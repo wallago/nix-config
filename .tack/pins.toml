@@ -1,77 +1,97 @@
 [tack]
 recomposable = true
 
+[shorturls]
+gh = "github:{path}"
+nixcom = "gh:nix-community/{path}"
+own = "gh:wallago/{path}"
+
 [all_follow]
 nixpkgs = ["nixpkgs-stable"]
 home-manager = "home-manager"
 claude-code = "claude-code"
+flake-parts = "flake-parts"
+# shared copies of the build helpers pulled in by the rust app flakes
+flake-utils = "flake-utils"
+rust-overlay = "rust-overlay"
+naersk = "naersk"
+fenix = "fenix"
+systems = "systems"
 
-[inputs.nixpkgs]
-url = "github:nixos/nixpkgs/nixos-unstable"
+[omit_inputs]
+names = ["flake-compat"]
 
-[inputs.flake-parts]
-url = "github:hercules-ci/flake-parts"
+# ─── Core ──────────────────────────────────────────────────────────────────
+[inputs.core.nixpkgs]
+url = "gh:nixos/nixpkgs/nixos-unstable"
 
-[inputs.import-tree]
-url = "github:vic/import-tree"
+[inputs.core.flake-parts]
+url = "gh:hercules-ci/flake-parts"
 
-[inputs.impermanence]
-url = "github:nix-community/impermanence"
+[inputs.core.import-tree]
+url = "gh:vic/import-tree"
 
-[inputs.home-manager]
-url = "github:nix-community/home-manager"
+# ─── System ────────────────────────────────────────────────────────────────
+[inputs.system.impermanence]
+url = "nixcom:impermanence"
 
-[inputs.sops-nix]
-url = "github:mic92/sops-nix"
+[inputs.system.home-manager]
+url = "nixcom:home-manager"
 
-[inputs.disko]
-url = "github:nix-community/disko"
+[inputs.system.sops-nix]
+url = "gh:mic92/sops-nix"
 
-[inputs.nix-index-database]
-url = "github:nix-community/nix-index-database"
+[inputs.system.disko]
+url = "nixcom:disko"
 
-[inputs.lanzaboote]
-url = "github:nix-community/lanzaboote"
+[inputs.system.nix-index-database]
+url = "nixcom:nix-index-database"
+
+[inputs.system.lanzaboote]
+url = "nixcom:lanzaboote"
 tag = "v{version}"
 
+# ─── Desktop ───────────────────────────────────────────────────────────────
 [inputs.desktop.niri]
-url = "github:sodiboo/niri-flake"
+url = "gh:sodiboo/niri-flake"
 
 [inputs.desktop.niri-float-sticky]
-url = "github:probeldev/niri-float-sticky"
+url = "gh:probeldev/niri-float-sticky"
 
 [inputs.desktop.zen-browser]
-url = "github:0xc000022070/zen-browser-flake"
+url = "gh:0xc000022070/zen-browser-flake"
 
 [inputs.desktop.firefox-addons]
 url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons"
 
-[inputs.claude-code]
-url = "github:sadjow/claude-code-nix"
+# ─── Tooling ───────────────────────────────────────────────────────────────
+[inputs.tooling.claude-code]
+url = "gh:sadjow/claude-code-nix"
 
-[inputs.nix-topology]
-url = "github:oddlama/nix-topology"
-follows = { flake-parts = "flake-parts" }
+[inputs.tooling.nix-topology]
+url = "gh:oddlama/nix-topology"
 
+# ─── Own ───────────────────────────────────────────────────────────────────
 [inputs.own.praline]
-url = "github:wallago/praline"
+url = "own:praline"
 tag = "v{version}"
 
 [inputs.own.skimmer]
-url = "github:wallago/skimmer"
+url = "own:skimmer"
 
 [inputs.own.todo]
-url = "github:wallago/todo"
+url = "own:todo"
 
 [inputs.own.mind]
-url = "github:wallago/mind"
+url = "own:mind"
 
 [inputs.own.hdv]
-url = "github:wallago/hdv"
+url = "own:hdv"
 
 [inputs.own.monitor]
-url = "github:wallago/monitor"
+url = "own:monitor"
 
-[inputs.nixos-raspberrypi]
-url = "github:nvmd/nixos-raspberrypi/main"
+# ─── RPI ───────────────────────────────────────────────────────────────────
+[inputs.rpi.nixos-raspberrypi]
+url = "gh:nvmd/nixos-raspberrypi/main"
 exclude_follow = ["nixpkgs"]
