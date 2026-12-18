@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 - 2026-12-18
+## 0.4.1 - 2026-12-18
 
 ### 🚀 Features
 
@@ -80,6 +80,7 @@
 
 ### ⚙️ Miscellaneous Tasks
 
+- *(release)* V0.4.0
 - *(topology)* Refresh diagrams by @wallago
 - *(flake)* Bump inputs by @wallago
 - Bump stuff by @wallago
@@ -103,7 +104,7 @@
 - *(flake)* Bump lock by @wallago
 
 
-**Full Changelog**: https://github.com/wallago/nix-config/compare/v0.3.0...v0.4.0
+**Full Changelog**: https://github.com/wallago/nix-config/compare/v0.3.0...v0.4.1
 
 ## 0.3.0 - 2026-11-04
 
