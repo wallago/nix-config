@@ -18,7 +18,7 @@
           created=$(git log --reverse --format=%as | sed -n 1p)
           updated=$(git log -1 --format=%cr)
           commits=$(git rev-list --count HEAD)
-          nixpkgs=$(date -d @"$(jq -r .nodes.nixpkgs.locked.lastModified flake.lock)" +%F)
+          nixpkgs=$(date -d @"$(jq -r .nixpkgs.lastModified .tack/pins.lock.json)" +%F)
           hosts=$(cd modules/hosts && printf '%s\n' * | xargs -n 3)
 
           title=$(gum style --foreground 111 --bold 'nix-config')

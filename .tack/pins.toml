@@ -1,0 +1,77 @@
+[tack]
+recomposable = true
+
+[all_follow]
+nixpkgs = ["nixpkgs-stable"]
+home-manager = "home-manager"
+claude-code = "claude-code"
+
+[inputs.nixpkgs]
+url = "github:nixos/nixpkgs/nixos-unstable"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+
+[inputs.import-tree]
+url = "github:vic/import-tree"
+
+[inputs.impermanence]
+url = "github:nix-community/impermanence"
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
+
+[inputs.sops-nix]
+url = "github:mic92/sops-nix"
+
+[inputs.disko]
+url = "github:nix-community/disko"
+
+[inputs.nix-index-database]
+url = "github:nix-community/nix-index-database"
+
+[inputs.lanzaboote]
+url = "github:nix-community/lanzaboote"
+tag = "v{version}"
+
+[inputs.desktop.niri]
+url = "github:sodiboo/niri-flake"
+
+[inputs.desktop.niri-float-sticky]
+url = "github:probeldev/niri-float-sticky"
+
+[inputs.desktop.zen-browser]
+url = "github:0xc000022070/zen-browser-flake"
+
+[inputs.desktop.firefox-addons]
+url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons"
+
+[inputs.claude-code]
+url = "github:sadjow/claude-code-nix"
+
+[inputs.nix-topology]
+url = "github:oddlama/nix-topology"
+follows = { flake-parts = "flake-parts" }
+
+[inputs.own.praline]
+url = "github:wallago/praline"
+tag = "v{version}"
+
+[inputs.own.skimmer]
+url = "github:wallago/skimmer"
+
+[inputs.own.todo]
+url = "github:wallago/todo"
+
+[inputs.own.mind]
+url = "github:wallago/mind"
+
+[inputs.own.hdv]
+url = "github:wallago/hdv"
+
+[inputs.own.monitor]
+url = "github:wallago/monitor"
+
+[inputs.nixos-raspberrypi]
+url = "github:nvmd/nixos-raspberrypi/main"
+exclude_follow = ["nixpkgs"]
