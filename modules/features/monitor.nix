@@ -27,7 +27,7 @@
             # monitorAgentSecretKey. The second is its sha256: put it here.
             agents = {
               anemone = "54304ff0f84607f8666d38dfdf447bb2b1d5d1b32ad630107c613531f8950b72";
-              krill = "04d0c71f5e5d7c7555fcd47bcbcafd930edd77f0a8e7886a47f0aca5a40eb8f1";
+              krill = "efb7f15f3826b5b828751f8299c202b7f4cf6da8501f8e3a25803273e2d8ee8e";
             };
           };
           wireguard = {
@@ -37,7 +37,7 @@
             );
           };
           supabase = {
-            url = "https://kphqqjsdrjmjnpkhjoih.supabase.co";
+            url = "https://fijxkmpacdpupekvrvbh.supabase.co";
             key_file = config.sops.secrets.supabaseMonitorSecretKey.path;
           };
         };
