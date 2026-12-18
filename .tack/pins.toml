@@ -62,7 +62,8 @@ url = "gh:probeldev/niri-float-sticky"
 url = "gh:0xc000022070/zen-browser-flake"
 
 [inputs.desktop.firefox-addons]
-url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons"
+url = "gitlab:rycee/nur-expressions"
+dir = "pkgs/firefox-addons"
 
 # ─── Tooling ───────────────────────────────────────────────────────────────
 [inputs.tooling.claude-code]
