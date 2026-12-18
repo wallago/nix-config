@@ -16,6 +16,16 @@
             address = "0.0.0.0";
             port = 5506;
           };
+          services.checks = {
+            attic = {
+              unit = "atticd.service";
+              url = "http://127.0.0.1:${toString config.preferences.attic.port}/";
+            };
+            postgresql.unit = "postgresql.service";
+            headscale.unit = "headscale.service";
+            miniflux.unit = "miniflux.service";
+            nginx.unit = "nginx.service";
+          };
           resources = {
             mounts = [
               "/"
