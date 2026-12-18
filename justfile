@@ -14,10 +14,10 @@ flake := "."
 check:
     nix flake check --no-build --print-build-logs --all-systems
 
-# Update every flake input
+# Update every pinned input
 [group('dev')]
 update:
-    nix flake update
+    tack update
 
 # Show what disk space is currently occupied by the store
 [group('dev')]

@@ -6,6 +6,7 @@ on:
       - "modules/**"
       - "flake.nix"
       - "flake.lock"
+      - ".tack/**"
 permissions:
   contents: write
 jobs:
