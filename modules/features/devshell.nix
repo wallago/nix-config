@@ -56,6 +56,7 @@
           deadnix
           manix
           sops
+          tack
         ];
       };
     };
