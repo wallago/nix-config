@@ -2,7 +2,7 @@
   "$declared": {
     "claude-code": "github:sadjow/claude-code-nix",
     "disko": "github:nix-community/disko",
-    "firefox-addons": "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons",
+    "firefox-addons": "gitlab:rycee/nur-expressions",
     "flake-parts": "github:hercules-ci/flake-parts",
     "hdv": "github:wallago/hdv",
     "home-manager": "github:nix-community/home-manager",
