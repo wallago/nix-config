@@ -1,5 +1,110 @@
 # Changelog
 
+## 0.4.0 - 2026-12-18
+
+### 🚀 Features
+
+- *(flake)* Pin inputs with tack  by @wallago in [#102](https://github.com/wallago/nix-config/pull/102)
+- *(monitor)* Add resource agent on anemone, cuttlefish and krill by @wallago
+- *(zen)* Add supabase pin and derive space/pin ids by @wallago
+- *(desktop)* Add stremio  by @wallago in [#91](https://github.com/wallago/nix-config/pull/91)
+- *(ai)* Install claude and codex with shared global rules  by @wallago in [#97](https://github.com/wallago/nix-config/pull/97)
+- *(monitor)* Setup it on coral by @wallago
+- *(zen)* Keep only dev in the secondary profile  by @wallago in [#96](https://github.com/wallago/nix-config/pull/96)
+- *(starship)* Show the most recent tag in the prompt  by @wallago in [#94](https://github.com/wallago/nix-config/pull/94)
+- *(gaming)* Install the hdv sniffer and deals app  by @wallago in [#93](https://github.com/wallago/nix-config/pull/93)
+- *(praline)* Pin praline to v0.4.1  by @wallago in [#90](https://github.com/wallago/nix-config/pull/90)
+- *(gh)* Add `--free` option to `gh setup` for free-plan repos  by @wallago in [#89](https://github.com/wallago/nix-config/pull/89)
+- *(gh)* Harden `gh setup` ruleset and gate merges on a `CI` check  by @wallago in [#59](https://github.com/wallago/nix-config/pull/59)
+- Deploy guide, install to any address and switch-remote  by @wallago in [#86](https://github.com/wallago/nix-config/pull/86)
+- *(kagu)* Focus monitors with Hyp+H and Hyp+L  by @wallago in [#85](https://github.com/wallago/nix-config/pull/85)
+- *(kagu)* Follow the Hyp monitor keys and Dofus Super+4  by @wallago in [#83](https://github.com/wallago/nix-config/pull/83)
+- *(headscale)* Run the external network on Headscale  by @wallago in [#74](https://github.com/wallago/nix-config/pull/74)
+- Let another flake add hosts on top of these modules  by @wallago in [#77](https://github.com/wallago/nix-config/pull/77)
+- *(kagu)* Follow the reworked keymap and enable it on squid  by @wallago in [#79](https://github.com/wallago/nix-config/pull/79)
+- *(skimmer)* Add it to coral by @wallago
+- *(desktop)* Use the Dux Greeter as the login screen  by @wallago in [#73](https://github.com/wallago/nix-config/pull/73)
+- *(gaming/dofus)* Add Ganymede as an app slot on Mod+8  by @wallago in [#70](https://github.com/wallago/nix-config/pull/70)
+- *(gaming/dofus)* Add a Ganymede launcher  by @wallago in [#69](https://github.com/wallago/nix-config/pull/69)
+- *(gaming/dofus)* Map wheel click to ready / end turn  by @wallago in [#62](https://github.com/wallago/nix-config/pull/62)
+- *(todo)* Bump new version  by @wallago in [#67](https://github.com/wallago/nix-config/pull/67)
+- *(desktop)* Use the Dux Shell lock screen  by @wallago in [#66](https://github.com/wallago/nix-config/pull/66)
+- *(desktop)* Lock the screen after 5 minutes idle  by @wallago in [#65](https://github.com/wallago/nix-config/pull/65)
+- *(mind)* Add pulbilc url params by @wallago
+- *(productivity/mind)* Add mind to krill  by @wallago in [#63](https://github.com/wallago/nix-config/pull/63)
+- *(todo)* Add missing params by @wallago
+- *(lib/zen)* Add new sites by @wallago
+- *(dofus)* Make it work with niri by @wallago
+- *(zen)* Add sites for media by @wallago
+- *(lib/zen)* Add sites by @wallago
+- *(cheatsheet)* Follow the Kagu keymap's mou move and game layer  by @wallago in [#56](https://github.com/wallago/nix-config/pull/56)
+- *(shell)* Navigate fish vi normal mode with NEIO  by @wallago in [#55](https://github.com/wallago/nix-config/pull/55)
+- Kagu keyboard cheatsheet pages and niri binds  by @wallago in [#51](https://github.com/wallago/nix-config/pull/51)
+- *(niri)* Hide cursor when not using it by @wallago
+- *(gaming)* Play Dofus 3 natively in a TTY Xorg session  by @wallago in [#49](https://github.com/wallago/nix-config/pull/49)
+- *(cheatsheet)* Add zellij keybinds page  by @wallago in [#54](https://github.com/wallago/nix-config/pull/54)
+- *(niri)* Make startup keyboard layout configurable, QWERTY on sponge  by @wallago in [#52](https://github.com/wallago/nix-config/pull/52)
+- *(sponge)* Set default keybord to qwerty by @wallago
+
+### 🐛 Bug Fixes
+
+- *(workflows/cd)* Run the Attic push on every push to main  by @wallago in [#103](https://github.com/wallago/nix-config/pull/103)
+- *(nvidia)* Switch nvtopPackages.nvidia to nvtop by @wallago
+- *(hdv)* Set right arguments by @wallago
+- *(niri)* Re-maximize session windows that unmaximize themselves by @wallago
+- *(zen)* New behavior by @wallago
+- *(gaming)* Hand zaap:// login links back to the Ankama Launcher  by @wallago in [#95](https://github.com/wallago/nix-config/pull/95)
+- *(headscale)* Let the ext recipes prompt for sudo and update join notes  by @wallago in [#82](https://github.com/wallago/nix-config/pull/82)
+- *(skimmer)* Drop the unused pkgs argument  by @wallago in [#80](https://github.com/wallago/nix-config/pull/80)
+- *(niri)* Make Kagu's Hyp digits open slots and Hyp H/L and arrows move columns  by @wallago in [#81](https://github.com/wallago/nix-config/pull/81)
+- *(skimmer)* Set right settings by @wallago
+- *(gaming/dofus)* Let Ganymede receive its ganymede:// login link  by @wallago in [#76](https://github.com/wallago/nix-config/pull/76)
+- *(gaming/dofus)* Match Ganymede's real app-id  by @wallago in [#72](https://github.com/wallago/nix-config/pull/72)
+- *(niri)* Give slots outside com.slot. the slot window rules  by @wallago in [#71](https://github.com/wallago/nix-config/pull/71)
+- Clear deprecated-option evaluation warnings  by @wallago in [#64](https://github.com/wallago/nix-config/pull/64)
+- *(krill/todo)* Missing https for public url by @wallago
+- *(lib/app)* Remove broken option by @wallago
+- *(zen/pins)* Pins switching workspaces by @wallago
+- *(zen/media)* Rename attributes by @wallago
+- *(jujutsu)* Alias for pr, use bookmark if present by @wallago
+- *(zellij)* Drop unbinds that cancelled the NEIO binds  by @wallago in [#53](https://github.com/wallago/nix-config/pull/53)
+
+### 🚜 Refactor
+
+- *(hosts)* [**breaking**] Remove cuttlefish host  by @wallago in [#98](https://github.com/wallago/nix-config/pull/98)
+- *(productivity)* Remove sprout by @wallago
+
+### 🎨 Styling
+
+- *(niri)* Format blur.nix by @wallago
+
+### ⚙️ Miscellaneous Tasks
+
+- *(topology)* Refresh diagrams by @wallago
+- *(flake)* Bump inputs by @wallago
+- Bump stuff by @wallago
+- *(topology)* Refresh diagrams by @wallago
+- *(flake)* Bump lock by @wallago
+- *(skimmer)* Bump stuff by @wallago
+- *(headscale)* Setup secrets by @wallago
+- *(flake)* Bump lock by @wallago
+- *(topology)* Refresh diagrams by @wallago
+- *(flake)* Bump lock by @wallago
+- *(topology)* Refresh diagrams by @wallago
+- *(flake)* Bump lock by @wallago
+- *(flake)* Bump lock by @wallago
+- *(flake)* Bump lock by @wallago
+- *(flake)* Update by @wallago
+- *(flake)* Bump mind lock by @wallago
+- *(topology)* Refresh diagrams by @wallago
+- *(flake)* Bump lock by @wallago
+- *(flake)* Bump lock by @wallago
+- *(flake)* Bump lock by @wallago
+- *(flake)* Bump lock by @wallago
+
+
+**Full Changelog**: https://github.com/wallago/nix-config/compare/v0.3.0...v0.4.0
+
 ## 0.3.0 - 2026-11-04
 
 ### 🚀 Features
@@ -41,6 +146,7 @@
 
 ### ⚙️ Miscellaneous Tasks
 
+- *(release)* V0.3.0 by @wallago
 - *(topology)* Refresh diagrams by @wallago
 - Push vonpvmwwsqms  by @wallago in [#48](https://github.com/wallago/nix-config/pull/48)
 - *(claude)* Update ruleset for mutation repo by @wallago
