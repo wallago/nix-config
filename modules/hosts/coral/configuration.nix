@@ -38,6 +38,7 @@
 
         self.nixosModules.preferencesMinifluxCoral
         self.nixosModules.preferencesSkimmerCoral
+        self.nixosModules.preferencesMonitorCoral
 
         self.nixosModules.disko
         self.diskoConfigurations.hostCoral

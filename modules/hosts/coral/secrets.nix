@@ -9,6 +9,7 @@
       self.nixosModules.secretsAttic
       self.nixosModules.secretsClaude
       self.nixosModules.secretsMonitor
+      self.nixosModules.secretsNtfyMonitor
     ];
 
     sops.secrets = {

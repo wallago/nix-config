@@ -15,6 +15,10 @@
           type = lib.types.str;
           description = "Private Key";
         };
+        port = lib.mkOption {
+          type = lib.types.port;
+          default = 8384;
+        };
         folders = lib.mkOption {
           type = lib.types.attrsOf (
             lib.types.submodule {
