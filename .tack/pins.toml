@@ -75,7 +75,6 @@ url = "gh:oddlama/nix-topology"
 # ─── Own ───────────────────────────────────────────────────────────────────
 [inputs.own.praline]
 url = "own:praline"
-tag = "v{version}"
 
 [inputs.own.skimmer]
 url = "own:skimmer"
