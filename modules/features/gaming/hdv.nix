@@ -6,6 +6,7 @@
     programs.hdv = {
       sniffer = true;
       scan = true;
+      session = true;
       deals.enable = true;
     };
   };
