@@ -11,6 +11,7 @@
       self.nixosModules.monitorAgent
 
       self.nixosModules.preferencesMonitorKrill
+      self.nixosModules.preferencesNtfyKrill
     ];
   };
 
@@ -33,6 +34,7 @@
         self.nixosModules.syncthing
         self.nixosModules.todo
         self.nixosModules.mind
+        self.nixosModules.ntfy
 
         self.nixosModules.disko
         self.diskoConfigurations.hostKrill

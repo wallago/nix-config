@@ -53,6 +53,12 @@
           sslCertificate = config.sops.secrets."wallago.xyz-ssl-crt".path;
           upstream = "http://127.0.0.1:5506";
         };
+        "ntfy.wallago.xyz" = {
+          sslCertificateKey = config.sops.secrets."wallago.xyz-ssl-key".path;
+          sslCertificate = config.sops.secrets."wallago.xyz-ssl-crt".path;
+          upstream = "http://10.100.0.5:5507"; # Krill
+          proxyWebsockets = true; # subscribers keep a websocket open
+        };
       };
     };
 }
