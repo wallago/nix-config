@@ -59,11 +59,13 @@
           end
 
           function __auto_fetch --on-variable PWD --description 'background fetch when entering a repo'
-            set -l root (jj root 2>/dev/null; or git rev-parse --show-toplevel 2>/dev/null)
+            set -l root
+            command -q jj; and set root (jj root 2>/dev/null)
+            test -z "$root"; and command -q git; and set root (git rev-parse --show-toplevel 2>/dev/null)
             test -n "$root"; or return
             test "$root" = "$__auto_fetch_root"; and return
             set -g __auto_fetch_root $root
-            if test -d $root/.jj
+            if test -d $root/.jj; and command -q jj
               jj -R $root git fetch
             else
               git -C $root fetch --all --prune --quiet
