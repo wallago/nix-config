@@ -132,7 +132,7 @@
           inherit reader topic;
           server = { inherit (prefs.server) address port; };
           miniflux = {
-            url = "https://${config.preferences.miniflux.url}";
+            url = "http://127.0.0.1:${toString config.preferences.miniflux.port}";
             username = "admin";
             password_file = config.sops.secrets."miniflux-admin-password".path;
           };
