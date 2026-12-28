@@ -8,6 +8,7 @@
       self.nixosModules.secretsMindServer
       self.nixosModules.secretsMonitorAgent
       self.nixosModules.secretsNtfy
+      self.nixosModules.secretsNtfyTodo
     ];
 
     sops = {

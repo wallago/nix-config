@@ -35,6 +35,7 @@
         self.nixosModules.todo
         self.nixosModules.mind
         self.nixosModules.ntfy
+        self.nixosModules.secretsNtfyTodo
 
         self.nixosModules.disko
         self.diskoConfigurations.hostKrill

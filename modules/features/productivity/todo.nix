@@ -4,6 +4,7 @@
     { config, hostName, ... }:
     let
       cfg = config.preferences.todo;
+      sops = config.sops.secrets;
       hostModule = self.nixosModules."preferencesTodo${self.lib.capitalize hostName}";
     in
     {
@@ -21,6 +22,11 @@
           settings = {
             server = { inherit (cfg.server) address port publicUrl; };
             mcp.allowedHosts = cfg.server.mcp.allowedHosts;
+            ntfy = {
+              url = "http://127.0.0.1:5507";
+              topic = "todo";
+              token_file = sops.ntfyTodoToken.path;
+            };
           };
         };
         inherit (cfg) firewallInterfaces;
