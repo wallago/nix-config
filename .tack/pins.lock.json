@@ -222,9 +222,9 @@
     "type": "github",
     "owner": "wallago",
     "repo": "skimmer",
-    "rev": "9a9d1165ddc36864276fa11e9f660cff64f4eb76",
-    "narHash": "sha256-SKixv5eyb916WnZQI3eQ2iOiMPHFRMQGi1FKafgZckY=",
-    "lastModified": 1796738310,
+    "rev": "aed551c534a20f3c8c3cc5b5398f1fb6aa444244",
+    "narHash": "sha256-ptb5NzsOTNrl9zeQZ/gmoyhGMsBJp0n9OqAjts2gSAk=",
+    "lastModified": 1798537030,
     "public": true
   },
   "sops-nix": {

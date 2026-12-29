@@ -9,6 +9,7 @@
         wallago = "ntfyWallagoHash";
         monitor = "ntfyMonitorHash";
         todo = "ntfyTodoHash";
+        skimmer = "ntfySkimmerHash";
       };
       # `<user>:<topic>:<ro|wo|rw>`.
       access = [
@@ -16,11 +17,14 @@
         "monitor:monitor:wo"
         "wallago:todo:ro"
         "todo:todo:wo"
+        "wallago:skimmer:ro"
+        "todo:skimmer:wo"
       ];
       # Each user's access token, by its sops key (`ntfy token generate`).
       tokens = {
         monitor = "ntfyMonitorToken";
         todo = "ntfyTodoToken";
+        skimmer = "ntfySkimmerToken";
       };
       # One env variable; single quotes keep the `$` in the hashes literal.
       envList = name: entries: "${name}='${lib.concatStringsSep "," entries}'";

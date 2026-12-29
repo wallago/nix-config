@@ -4,7 +4,7 @@
     { config, ... }:
     let
       prefs = config.preferences.skimmer;
-
+      sops = config.sops.secrets;
       reader = ''
         Software architect and Rust developer. Builds CLIs and TUIs, edits in Neovim,
         runs NixOS with flakes everywhere, self-hosts own infrastructure.
@@ -384,6 +384,11 @@
             url = "http://127.0.0.1:${toString config.preferences.miniflux.port}";
             username = "admin";
             password_file = config.sops.secrets."miniflux-admin-password".path;
+          };
+          ntfy = {
+            url = "http://127.0.0.1:5507";
+            topic = "todo";
+            token_file = sops.ntfySkimmerToken.path;
           };
           claude = {
             model = "claude-haiku-5-5";
