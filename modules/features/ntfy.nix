@@ -18,7 +18,7 @@
         "wallago:todo:ro"
         "todo:todo:wo"
         "wallago:skimmer:ro"
-        "todo:skimmer:wo"
+        "skimmer:skimmer:wo"
       ];
       # Each user's access token, by its sops key (`ntfy token generate`).
       tokens = {
