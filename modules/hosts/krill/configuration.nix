@@ -44,6 +44,7 @@
         self.nixosModules.mediaStorage
         self.nixosModules.mediaJellyfin
         self.nixosModules.mediaSeerr
+        self.nixosModules.mediaQbittorrent
       ];
       preferences.user.name = "wallago";
       home-manager.users.${userName} = {
