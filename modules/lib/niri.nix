@@ -473,6 +473,26 @@
           ''
         ];
       }
+      {
+        mods = [
+          "Mod"
+          "Ctrl"
+        ];
+        key = "P";
+        title = "Screenshot Monitor";
+        category = "apps";
+        action.spawn = [
+          "sh"
+          "-c"
+          ''
+            out=$(niri msg --json focused-output | ${lib.getExe pkgs.jq} -r .name)
+            img=$(mktemp --suffix .png)
+            ${lib.getExe pkgs.grim} -o "$out" "$img"
+            ${lib.getExe pkgs.satty} -f "$img" --copy-command wl-copy
+            rm -f "$img"
+          ''
+        ];
+      }
 
       # System
       {
