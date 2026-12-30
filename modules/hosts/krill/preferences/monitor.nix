@@ -34,6 +34,22 @@
           };
           proton-tunnel.unit = "proton-tunnel.service";
           proton-natpmp.unit = "proton-natpmp.service";
+          prowlarr = {
+            unit = "prowlarr.service";
+            url = "http://127.0.0.1:${toString config.services.prowlarr.settings.server.port}/ping";
+          };
+          radarr = {
+            unit = "radarr.service";
+            url = "http://127.0.0.1:${toString config.services.radarr.settings.server.port}/ping";
+          };
+          sonarr = {
+            unit = "sonarr.service";
+            url = "http://127.0.0.1:${toString config.services.sonarr.settings.server.port}/ping";
+          };
+          bazarr = {
+            unit = "bazarr.service";
+            url = "http://127.0.0.1:${toString config.services.bazarr.settings.general.port}/";
+          };
         };
       };
     };

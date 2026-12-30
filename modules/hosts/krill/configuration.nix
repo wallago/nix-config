@@ -45,6 +45,10 @@
         self.nixosModules.mediaJellyfin
         self.nixosModules.mediaSeerr
         self.nixosModules.mediaQbittorrent
+        self.nixosModules.mediaProwlarr
+        self.nixosModules.mediaRadarr
+        self.nixosModules.mediaSonarr
+        self.nixosModules.mediaBazarr
       ];
       preferences.user.name = "wallago";
       home-manager.users.${userName} = {
