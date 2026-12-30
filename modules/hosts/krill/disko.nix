@@ -74,4 +74,31 @@
       };
     };
   };
+
+  # External media drive, a config of its own so it can be formatted alone.
+  flake.diskoConfigurations.hostKrillData = {
+    disko.devices.disk.data = {
+      device = "/dev/disk/by-id/wwn-0x5000cca61dd4dd40";
+      type = "disk";
+      content = {
+        type = "gpt";
+        partitions.data = {
+          size = "100%";
+          content = {
+            type = "btrfs";
+            extraArgs = [ "-f" ];
+            subvolumes."@data" = {
+              mountpoint = "/data";
+              # Boot without the drive instead of dropping to emergency mode.
+              mountOptions = [
+                "noatime"
+                "nofail"
+                "x-systemd.device-timeout=10s"
+              ];
+            };
+          };
+        };
+      };
+    };
+  };
 }
