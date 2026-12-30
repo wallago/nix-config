@@ -21,6 +21,7 @@
     "skimmer": "github:wallago/skimmer",
     "sops-nix": "github:mic92/sops-nix",
     "todo": "github:wallago/todo",
+    "vpn-confinement": "github:Maroka-chan/VPN-Confinement",
     "zen-browser": "github:0xc000022070/zen-browser-flake"
   },
   "claude-code": {
@@ -251,6 +252,15 @@
     "rev": "6ab3d21a727b951aac5f2efcd874db131a490f78",
     "narHash": "sha256-6OTFndeT4pCrll1sdOaB31iP7xnFILy46lPJZ6qDGs0=",
     "lastModified": 1798452970,
+    "public": true
+  },
+  "vpn-confinement": {
+    "type": "github",
+    "owner": "Maroka-chan",
+    "repo": "VPN-Confinement",
+    "rev": "f5f5e5419077ae6328fe269b3c69a5bee2da314f",
+    "narHash": "sha256-LEaVLhtL3xaT/nM9/Lh0KbT+lPt9A+O5kTTr7htNh9Q=",
+    "lastModified": 1798381449,
     "public": true
   },
   "zen-browser": {
