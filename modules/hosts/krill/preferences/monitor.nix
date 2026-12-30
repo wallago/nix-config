@@ -28,6 +28,12 @@
             unit = "seerr.service";
             url = "http://127.0.0.1:${toString config.services.seerr.port}/api/v1/status";
           };
+          qbittorrent = {
+            unit = "qbittorrent.service";
+            url = "http://${config.vpnNamespaces.proton.namespaceAddress}:8080/api/v2/app/version";
+          };
+          proton-tunnel.unit = "proton-tunnel.service";
+          proton-natpmp.unit = "proton-natpmp.service";
         };
       };
     };
