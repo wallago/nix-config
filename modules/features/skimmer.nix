@@ -387,7 +387,7 @@
           };
           ntfy = {
             url = "http://10.100.0.5:5507";
-            topic = "todo";
+            topic = "skimmer";
             token_file = sops.ntfySkimmerToken.path;
           };
           claude = {
