@@ -16,7 +16,7 @@
   };
 
   flake.nixosModules.configKrill =
-    { config, ... }:
+    { config, pkgs, ... }:
     let
       userName = config.preferences.user.name;
     in
@@ -36,9 +36,19 @@
         self.nixosModules.mind
         self.nixosModules.ntfy
         self.nixosModules.secretsNtfyTodo
+        self.nixosModules.dofus
 
         self.nixosModules.disko
         self.diskoConfigurations.hostKrill
+      ];
+      # Headless Dofus test: virtual X screen, window manager, screenshots, clicks
+      environment.systemPackages = with pkgs; [
+        xvfb
+        openbox
+        xrandr
+        mesa-demos # glxinfo
+        imagemagick # import -window root
+        xdotool
       ];
       preferences.user.name = "wallago";
       home-manager.users.${userName} = {
