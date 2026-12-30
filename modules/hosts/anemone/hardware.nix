@@ -10,6 +10,12 @@
 
       hardware.deviceTree.enable = true;
 
+      # Hardware watchdog: a kernel/userspace freeze reboots the Pi instead of leaving it dead.
+      systemd.settings.Manager = {
+        RuntimeWatchdogSec = "30s";
+        RebootWatchdogSec = "10min";
+      };
+
       boot.kernelPackages =
         inputs.nixos-raspberrypi.packages.${pkgs.stdenv.hostPlatform.system}.linuxPackages_rpi5.extend
           (
