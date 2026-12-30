@@ -39,6 +39,9 @@
 
         self.nixosModules.disko
         self.diskoConfigurations.hostKrill
+        self.diskoConfigurations.hostKrillData
+
+        self.nixosModules.mediaStorage
       ];
       preferences.user.name = "wallago";
       home-manager.users.${userName} = {
