@@ -20,6 +20,14 @@
           };
           todo.unit = "todo-server.service";
           mind.unit = "mind.service";
+          jellyfin = {
+            unit = "jellyfin.service";
+            url = "http://127.0.0.1:8096/health";
+          };
+          seerr = {
+            unit = "seerr.service";
+            url = "http://127.0.0.1:${toString config.services.seerr.port}/api/v1/status";
+          };
         };
       };
     };
