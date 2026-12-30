@@ -386,7 +386,7 @@
             password_file = config.sops.secrets."miniflux-admin-password".path;
           };
           ntfy = {
-            url = "http://127.0.0.1:5507";
+            url = "http://10.100.0.5:5507";
             topic = "todo";
             token_file = sops.ntfySkimmerToken.path;
           };
