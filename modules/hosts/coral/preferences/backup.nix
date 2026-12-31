@@ -10,6 +10,7 @@
       target = "krill";
       clients = [
         "krill"
+        "sponge"
         "squid"
       ];
       paths = [

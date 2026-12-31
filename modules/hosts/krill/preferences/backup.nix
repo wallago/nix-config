@@ -9,10 +9,7 @@
     # Media app state comes from nixosModules.media.
     preferences.backup = {
       target = "coral";
-      clients = [
-        "coral"
-        "sponge"
-      ];
+      clients = [ "coral" ];
     };
   };
 }

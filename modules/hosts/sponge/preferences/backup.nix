@@ -6,6 +6,6 @@
       self.nixosModules.resticClient
       self.nixosModules.homeBackup
     ];
-    preferences.backup.target = "krill";
+    preferences.backup.target = "coral";
   };
 }
