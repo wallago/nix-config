@@ -31,6 +31,7 @@
         self.nixosModules.intel
         self.nixosModules.wireguardClient
         self.nixosModules.githubRunners
+        self.nixosModules.remoteBuilder
         self.nixosModules.syncthing
         self.nixosModules.todo
         self.nixosModules.mind
