@@ -11,6 +11,7 @@
       self.nixosModules.bazarr
       self.nixosModules.recyclarr
       self.nixosModules.unpackerr
+      self.nixosModules.cleanuparr
     ];
   };
 }
