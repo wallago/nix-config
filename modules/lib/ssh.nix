@@ -7,14 +7,17 @@
     squid = {
       user = "wallago";
       port = 2222;
+      hostKey = "ssh-ed25519 PASTE_SQUID_HOST_KEY";
     };
     sponge = {
       user = "wallago";
       port = 2222;
+      hostKey = "ssh-ed25519 PASTE_SPONGE_HOST_KEY";
     };
     krill = {
       user = "wallago";
       port = 2222;
+      hostKey = "ssh-ed25519 PASTE_KRILL_HOST_KEY";
     };
     worm = {
       user = "wallago";
