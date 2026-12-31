@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.mediaJellyfin =
+  flake.nixosModules.jellyfin =
     { config, ... }:
     {
       services.jellyfin = {
