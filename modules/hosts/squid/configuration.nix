@@ -8,6 +8,7 @@
     modules = [
       self.nixosModules.configSquid
       self.nixosModules.hardwareSquid
+      self.nixosModules.preferencesBackupSquid
     ];
   };
 

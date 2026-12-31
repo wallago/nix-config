@@ -12,6 +12,7 @@
       self.nixosModules.recyclarr
       self.nixosModules.unpackerr
       self.nixosModules.cleanuparr
+      self.nixosModules.mediaBackup
     ];
   };
 }
