@@ -1,6 +1,6 @@
 { self, ... }:
 {
-  flake.nixosModules.mediaStorage =
+  flake.nixosModules.storage =
     { config, lib, ... }:
     let
       inherit (config.preferences.media) root group;

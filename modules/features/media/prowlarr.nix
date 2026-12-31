@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.mediaProwlarr =
+  flake.nixosModules.prowlarr =
     { config, ... }:
     {
       services.prowlarr = {

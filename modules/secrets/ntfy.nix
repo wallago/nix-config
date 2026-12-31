@@ -7,14 +7,12 @@
     sops.secrets.ntfyTodoToken = { };
     sops.secrets.ntfySkimmerHash = { };
     sops.secrets.ntfySkimmerToken = { };
+    sops.secrets.ntfyMediaHash = { };
+    sops.secrets.ntfyMediaToken = { };
   };
 
   flake.nixosModules.secretsNtfyMonitor = {
     sops.secrets.ntfyMonitorToken = { };
-  };
-
-  flake.nixosModules.secretsNtfyTodo = {
-    sops.secrets.ntfyTodoToken = { };
   };
 
   flake.nixosModules.secretsNtfySkimmer = {

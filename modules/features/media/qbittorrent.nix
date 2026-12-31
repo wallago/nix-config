@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.nixosModules.mediaQbittorrent =
+  flake.nixosModules.qbittorrent =
     { config, pkgs, ... }:
     let
       inherit (config.preferences.media) root group;
@@ -10,17 +10,16 @@
       webuiPort = 8080;
       # Proton's NAT-PMP gateway, reachable inside the tunnel.
       gateway = "10.2.0.1";
+      sops = config.sops.secrets;
     in
     {
       imports = [ inputs.vpn-confinement.nixosModules.default ];
-
-      sops.secrets.protonWireguard.sopsFile = ../../secrets/krill.yaml;
 
       # The only way out of this namespace is the Proton tunnel: if it drops,
       # qBittorrent has no network at all.
       vpnNamespaces.${netns} = {
         enable = true;
-        wireguardConfigFile = config.sops.secrets.protonWireguard.path;
+        wireguardConfigFile = sops.protonWireguard.path;
         # Route replies to wg0 peers over the bridge, not the tunnel. Other
         # networks get no reply, so only wg0 and krill reach the web UI.
         allowedIngress = [ "10.100.0.0/24" ];
