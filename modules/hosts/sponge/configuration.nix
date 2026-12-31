@@ -8,6 +8,7 @@
     modules = [
       self.nixosModules.configSponge
       self.nixosModules.hardwareSponge
+      self.nixosModules.preferencesBackupSponge
     ];
   };
 

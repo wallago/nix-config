@@ -8,6 +8,7 @@
     modules = [
       self.nixosModules.configKrill
       self.nixosModules.hardwareKrill
+      self.nixosModules.preferencesBackupKrill
       self.nixosModules.monitorAgent
 
       self.nixosModules.preferencesMonitorKrill

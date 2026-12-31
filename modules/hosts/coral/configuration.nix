@@ -8,6 +8,7 @@
     modules = [
       self.nixosModules.configCoral
       self.nixosModules.hardwareCoral
+      self.nixosModules.preferencesBackupCoral
     ];
   };
 
