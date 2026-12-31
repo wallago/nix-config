@@ -3,14 +3,8 @@
     { config, ... }:
     let
       secrets = config.sops.secrets;
-      sopsFile = ../../secrets/krill.yaml;
     in
     {
-      sops.secrets = {
-        radarrApiKey = { inherit sopsFile; };
-        sonarrApiKey = { inherit sopsFile; };
-      };
-
       # Syncs the TRaSH Guides quality sizes, profile and custom formats into
       # Radarr and Sonarr every day: 1080p, original language.
       # Templates: https://github.com/recyclarr/config-templates

@@ -3,7 +3,7 @@
     { config, ... }:
     let
       inherit (config.preferences.media) root group;
-      placeholder = config.sops.placeholder;
+      inherit (config.sops) placeholder;
     in
     {
       # Extracts downloads that arrive as .rar archives, so Radarr and Sonarr
