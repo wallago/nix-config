@@ -154,6 +154,34 @@
           name = "Sync (syncthing)";
           url = "https://sync.wallago.xyz";
         }
+        {
+          name = "Jellyfin";
+          url = "http://10.100.0.5:8096"; # krill, over wg0
+        }
+        {
+          name = "Seerr";
+          url = "http://10.100.0.5:5055"; # krill, over wg0
+        }
+        {
+          name = "Radarr";
+          url = "http://10.100.0.5:7878"; # krill, over wg0
+        }
+        {
+          name = "Sonarr";
+          url = "http://10.100.0.5:8989"; # krill, over wg0
+        }
+        {
+          name = "Prowlarr";
+          url = "http://10.100.0.5:9696"; # krill, over wg0
+        }
+        {
+          name = "Bazarr";
+          url = "http://10.100.0.5:6767"; # krill, over wg0
+        }
+        {
+          name = "qBittorrent";
+          url = "http://10.100.0.5:8080"; # krill, over wg0
+        }
       ];
       lib = [
         {
