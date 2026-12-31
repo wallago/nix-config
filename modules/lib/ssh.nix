@@ -7,17 +7,16 @@
     squid = {
       user = "wallago";
       port = 2222;
-      hostKey = "ssh-ed25519 PASTE_SQUID_HOST_KEY";
+      hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFZxPDNqkpTZy9L/lPw+HR3vYeL9z5xoTL93RNXE+4Zb";
     };
     sponge = {
       user = "wallago";
       port = 2222;
-      hostKey = "ssh-ed25519 PASTE_SPONGE_HOST_KEY";
     };
     krill = {
       user = "wallago";
       port = 2222;
-      hostKey = "ssh-ed25519 PASTE_KRILL_HOST_KEY";
+      hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJDoOp4OHQdK/M2tFrQYczHPVqHdK0K9quCRDVFi5gwE";
     };
     worm = {
       user = "wallago";

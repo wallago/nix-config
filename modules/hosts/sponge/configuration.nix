@@ -34,7 +34,6 @@
         self.nixosModules.productivity
         self.nixosModules.wireguardClient
         self.nixosModules.headscaleClient
-        self.nixosModules.remoteBuilderClient
         self.nixosModules.syncthing
         self.nixosModules.bootEmulatedSystems
         self.nixosModules.docker

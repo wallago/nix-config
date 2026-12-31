@@ -19,10 +19,8 @@ in
         group = builderUser;
         # sshd refuses nologin shells, even for a forced command
         useDefaultShell = true;
-        openssh.authorizedKeys.keys = map mkKey [
-          "squid"
-          "sponge"
-        ];
+        # add "sponge" once its host key is in lib/ssh.nix
+        openssh.authorizedKeys.keys = map mkKey [ "squid" ];
       };
 
       nix.settings.trusted-users = [ builderUser ];
