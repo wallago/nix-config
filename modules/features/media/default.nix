@@ -9,6 +9,8 @@
       self.nixosModules.radarr
       self.nixosModules.sonarr
       self.nixosModules.bazarr
+      self.nixosModules.recyclarr
+      self.nixosModules.unpackerr
     ];
   };
 }

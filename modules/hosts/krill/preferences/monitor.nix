@@ -50,6 +50,7 @@
             unit = "bazarr.service";
             url = "http://127.0.0.1:${toString config.services.bazarr.settings.general.port}/";
           };
+          unpackerr.unit = "unpackerr.service";
         };
       };
     };
