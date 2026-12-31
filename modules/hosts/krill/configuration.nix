@@ -40,6 +40,16 @@
 
         self.nixosModules.disko
         self.diskoConfigurations.hostKrill
+        self.diskoConfigurations.hostKrillData
+
+        self.nixosModules.mediaStorage
+        self.nixosModules.mediaJellyfin
+        self.nixosModules.mediaSeerr
+        self.nixosModules.mediaQbittorrent
+        self.nixosModules.mediaProwlarr
+        self.nixosModules.mediaRadarr
+        self.nixosModules.mediaSonarr
+        self.nixosModules.mediaBazarr
       ];
       # Headless Dofus test: virtual X screen, window manager, screenshots, clicks
       environment.systemPackages = with pkgs; [

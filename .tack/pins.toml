@@ -51,6 +51,9 @@ url = "nixcom:nix-index-database"
 url = "nixcom:lanzaboote"
 tag = "v{version}"
 
+[inputs.system.vpn-confinement]
+url = "gh:Maroka-chan/VPN-Confinement"
+
 # ─── Desktop ───────────────────────────────────────────────────────────────
 [inputs.desktop.niri]
 url = "gh:sodiboo/niri-flake"
