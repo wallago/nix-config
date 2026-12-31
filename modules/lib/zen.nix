@@ -182,6 +182,10 @@
           name = "qBittorrent";
           url = "http://10.100.0.5:8080"; # krill, over wg0
         }
+        {
+          name = "Cleanuparr";
+          url = "http://10.100.0.5:11011"; # krill, over wg0
+        }
       ];
       lib = [
         {
