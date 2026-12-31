@@ -35,7 +35,6 @@
         self.nixosModules.todo
         self.nixosModules.mind
         self.nixosModules.ntfy
-        self.nixosModules.secretsNtfyTodo
         self.nixosModules.dofus
         self.nixosModules.media
 
