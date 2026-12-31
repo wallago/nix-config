@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.mediaSonarr =
+  flake.nixosModules.sonarr =
     { config, lib, ... }:
     let
       cfg = config.services.sonarr;

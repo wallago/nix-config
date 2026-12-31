@@ -36,19 +36,12 @@
         self.nixosModules.mind
         self.nixosModules.ntfy
         self.nixosModules.secretsNtfyTodo
+        self.nixosModules.media
 
         self.nixosModules.disko
         self.diskoConfigurations.hostKrill
         self.diskoConfigurations.hostKrillData
 
-        self.nixosModules.mediaStorage
-        self.nixosModules.mediaJellyfin
-        self.nixosModules.mediaSeerr
-        self.nixosModules.mediaQbittorrent
-        self.nixosModules.mediaProwlarr
-        self.nixosModules.mediaRadarr
-        self.nixosModules.mediaSonarr
-        self.nixosModules.mediaBazarr
       ];
       preferences.user.name = "wallago";
       home-manager.users.${userName} = {

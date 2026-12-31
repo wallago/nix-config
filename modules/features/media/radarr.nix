@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.mediaRadarr =
+  flake.nixosModules.radarr =
     { config, lib, ... }:
     let
       cfg = config.services.radarr;

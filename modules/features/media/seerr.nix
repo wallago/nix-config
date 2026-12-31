@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.mediaSeerr =
+  flake.nixosModules.seerr =
     { config, ... }:
     {
       services.seerr.enable = true;

@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.mediaBazarr =
+  flake.nixosModules.bazarr =
     { config, ... }:
     {
       services.bazarr = {
